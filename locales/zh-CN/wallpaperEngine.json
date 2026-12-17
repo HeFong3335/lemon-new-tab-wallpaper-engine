@@ -2,6 +2,14 @@
   "title": "Wallpaper Engine 壁纸",
   "shortTitle": "WE 壁纸",
   "renderFailed": "无法渲染该 Wallpaper Engine 壁纸。",
+  "permission": {
+    "title": "Wallpaper Engine 壁纸需要重新授权",
+    "description": "浏览器重启后会收回本地文件夹的读取权限。重新允许访问即可恢复壁纸；在授权弹窗中选择“每次访问都允许”，以后重启便不再需要重新授权。",
+    "missing": "找不到这张壁纸所在的文件夹，请打开壁纸设置重新添加。",
+    "authorize": "重新授权",
+    "authorizing": "正在请求授权…",
+    "openSettings": "打开壁纸设置"
+  },
   "tabs": {
     "wallpapers": "壁纸",
     "steam": "Steam"

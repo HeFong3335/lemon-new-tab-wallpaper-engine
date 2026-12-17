@@ -2,6 +2,14 @@
   "title": "Wallpaper Engine",
   "shortTitle": "WE",
   "renderFailed": "Wallpaper Engine duvar kağıdı oluşturulamadı.",
+  "permission": {
+    "title": "Wallpaper Engine klasör erişimi gerekli",
+    "description": "Tarayıcı yeniden başlatıldıktan sonra yerel klasör erişimini geri alır. Duvar kağıdını geri yüklemek için yeniden izin verin; kalıcı izin seçeneğini seçerseniz sonraki yeniden başlatmalarda tekrar izin vermeniz gerekmez.",
+    "missing": "Bu duvar kağıdının klasörü bulunamadı. Duvar kağıdı ayarlarını açıp klasörü yeniden ekleyin.",
+    "authorize": "Erişime izin ver",
+    "authorizing": "Erişim isteniyor…",
+    "openSettings": "Duvar kağıdı ayarları"
+  },
   "tabs": {
     "wallpapers": "Duvar kağıtları",
     "steam": "Steam"

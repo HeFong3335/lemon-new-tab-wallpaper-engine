@@ -2,6 +2,14 @@
   "title": "Wallpaper Engine",
   "shortTitle": "WE",
   "renderFailed": "The Wallpaper Engine wallpaper could not be rendered.",
+  "permission": {
+    "title": "Wallpaper Engine folder access needed",
+    "description": "The browser resets local folder access after a restart. Allow access again to restore your wallpaper. Choose “Allow on every visit” in the prompt so future restarts won't ask again.",
+    "missing": "The folder for this wallpaper could not be found. Open wallpaper settings and add it again.",
+    "authorize": "Allow access",
+    "authorizing": "Requesting access…",
+    "openSettings": "Wallpaper settings"
+  },
   "tabs": {
     "wallpapers": "Wallpapers",
     "steam": "Steam"

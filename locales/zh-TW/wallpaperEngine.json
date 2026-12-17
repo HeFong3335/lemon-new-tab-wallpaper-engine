@@ -2,6 +2,14 @@
   "title": "Wallpaper Engine 桌布",
   "shortTitle": "WE 桌布",
   "renderFailed": "無法顯示此 Wallpaper Engine 桌布。",
+  "permission": {
+    "title": "Wallpaper Engine 桌布需要重新授權",
+    "description": "瀏覽器重新啟動後會收回本機資料夾的讀取權限。重新允許存取即可恢復桌布；在授權提示中選擇「每次造訪都允許」，日後重新啟動便無需再次授權。",
+    "missing": "找不到這張桌布所在的資料夾，請開啟桌布設定重新新增。",
+    "authorize": "重新授權",
+    "authorizing": "正在要求授權…",
+    "openSettings": "開啟桌布設定"
+  },
   "tabs": {
     "wallpapers": "桌布",
     "steam": "Steam"

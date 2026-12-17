@@ -2,6 +2,14 @@
   "title": "Wallpaper Engine 壁紙",
   "shortTitle": "WE 壁紙",
   "renderFailed": "Wallpaper Engine の壁紙を描画できませんでした。",
+  "permission": {
+    "title": "壁紙フォルダーへのアクセス許可が必要です",
+    "description": "ブラウザーの再起動後、ローカルフォルダーへの読み取り許可が取り消されました。もう一度許可すると壁紙を復元できます。許可ダイアログで「毎回のアクセス時に許可」を選ぶと、次回以降の再起動時に再許可は不要です。",
+    "missing": "この壁紙のフォルダーが見つかりません。壁紙設定を開いて追加し直してください。",
+    "authorize": "アクセスを許可",
+    "authorizing": "許可を要求中…",
+    "openSettings": "壁紙設定を開く"
+  },
   "tabs": {
     "wallpapers": "壁紙",
     "steam": "Steam"

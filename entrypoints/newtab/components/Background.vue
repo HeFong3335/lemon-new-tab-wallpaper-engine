@@ -15,6 +15,7 @@ import { browser } from '#imports'
 import { BgType, isDynamicBgType, isLiveBgType, type DynamicBgType } from '@/shared/enums'
 import { useSettingsStore } from '@/shared/settings'
 
+import { useAppDialogs } from '@newtab/composables/appDialogs'
 import { useBackgroundMonet } from '@newtab/composables/useBackgroundMonet'
 import { useFocusState } from '@newtab/composables/useFocus'
 import { useWallpaperActivity } from '@newtab/composables/useWallpaperActivity'
@@ -75,6 +76,7 @@ const {
 } = useWallpaperEngineRotation()
 defineProps<{ quickLinksReady: boolean }>()
 const { t } = useTranslation()
+const dialogs = useAppDialogs()
 const dynamicWallpaperNight = useDynamicWallpaperNightTheme()
 
 // 如果设置了快速初始动画，则直接使用短时间
@@ -146,11 +148,12 @@ const stopWeRotation = useWallpaperEngineRotationController({
   select: selectWeItem,
 })
 
+const weActive = computed(
+  () => WALLPAPER_ENGINE_SUPPORTED && effectiveBgType.value === BgType.WallpaperEngine,
+)
+
 watch(
-  () =>
-    WALLPAPER_ENGINE_SUPPORTED &&
-    effectiveBgType.value === BgType.WallpaperEngine &&
-    weRotation.value.enabled,
+  weActive,
   (shouldLoadLibrary) => {
     if (!shouldLoadLibrary) return
     void weLibrary.init().catch((error) => {
@@ -158,6 +161,60 @@ watch(
     })
   },
   { immediate: true },
+)
+
+const weRoot = computed(() => {
+  const item = weSelection.value?.item
+  if (!item) return null
+  return weLibrary.roots.value.find((root) => root.id === item.rootId) ?? null
+})
+const weRootMissing = computed(
+  () =>
+    weActive.value &&
+    Boolean(weSelection.value) &&
+    weLibrary.initialized.value &&
+    (!weRoot.value || weRoot.value.error === 'missing'),
+)
+const wePermissionMissing = computed(
+  () =>
+    weActive.value &&
+    Boolean(weSelection.value) &&
+    weLibrary.initialized.value &&
+    !weRootMissing.value &&
+    weRoot.value?.permission !== 'granted',
+)
+const weNeedsPermission = computed(() => weRootMissing.value || wePermissionMissing.value)
+const weGrantingPermission = ref(false)
+
+async function grantWePermission() {
+  const root = weRoot.value
+  if (!root || root.error === 'missing') {
+    dialogs.open('background')
+    return
+  }
+  if (weGrantingPermission.value) return
+  weGrantingPermission.value = true
+  try {
+    await weLibrary.grantPermission(root.id)
+  } catch (error) {
+    console.warn('[wallpaper-engine] Could not restore folder access:', error)
+    ElMessage.error(t('wallpaperEngine:errors.permissionDenied'))
+  } finally {
+    weGrantingPermission.value = false
+  }
+}
+
+function openWeSettings() {
+  dialogs.open('background')
+}
+
+watch(
+  () => weRoot.value?.permission,
+  (permission, previous) => {
+    if (weActive.value && permission === 'granted' && previous && previous !== 'granted') {
+      void requestBackgroundUpdate(true)
+    }
+  },
 )
 
 function reportVideoPlaybackError(action: 'pause' | 'play', error: unknown) {
@@ -422,8 +479,13 @@ const bgTypeProviders: Record<BgType, () => Promise<BackgroundSource>> = {
   },
   [BgType.WallpaperEngine]: async () => {
     await initWeSelection()
+    await weLibrary.init()
     const selection = weSelection.value
     if (!selection) return { url: '', sourceKey: '', ownedObjectUrl: false }
+    const root = weLibrary.roots.value.find((entry) => entry.id === selection.item.rootId)
+    if (!root || root.permission !== 'granted' || root.error === 'missing') {
+      return { url: '', sourceKey: '', ownedObjectUrl: false }
+    }
     if (selection.item.type === 'video' && selection.item.videoFile) {
       try {
         const url = await createItemObjectUrl(selection.item, selection.item.videoFile)
@@ -830,6 +892,42 @@ onUnmounted(() => {
       </div>
     </Transition>
   </div>
+  <Teleport to="body">
+    <div v-if="weNeedsPermission" class="we-permission-notice" role="alert">
+      <div class="we-permission-notice__copy">
+        <div class="we-permission-notice__title">
+          {{ t('wallpaperEngine:permission.title') }}
+        </div>
+        <div class="we-permission-notice__desc">
+          {{
+            t(
+              weRootMissing
+                ? 'wallpaperEngine:permission.missing'
+                : 'wallpaperEngine:permission.description',
+            )
+          }}
+        </div>
+      </div>
+      <div class="we-permission-notice__actions">
+        <button
+          v-if="!weRootMissing"
+          type="button"
+          class="we-permission-notice__button we-permission-notice__button--primary"
+          :disabled="weGrantingPermission"
+          @click="grantWePermission"
+        >
+          {{
+            weGrantingPermission
+              ? t('wallpaperEngine:permission.authorizing')
+              : t('wallpaperEngine:permission.authorize')
+          }}
+        </button>
+        <button type="button" class="we-permission-notice__button" @click="openWeSettings">
+          {{ t('wallpaperEngine:permission.openSettings') }}
+        </button>
+      </div>
+    </div>
+  </Teleport>
 </template>
 
 <style lang="scss">
@@ -908,5 +1006,96 @@ video.background {
   height: 100%;
   pointer-events: none;
   background: radial-gradient(rgb(0 0 0 / 0%) 33%, rgb(0 0 0 / 100%) 166%);
+}
+
+.we-permission-notice {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  z-index: 1500;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  width: max-content;
+  max-width: min(700px, calc(100vw - 32px));
+  padding: 10px 14px;
+  color: var(--el-text-color-primary);
+  background: var(--el-bg-color-overlay);
+  border: 1px solid var(--el-border-color-light);
+  border-radius: 12px;
+  box-shadow: var(--el-box-shadow-light);
+  transform: translateX(-50%);
+  animation: we-permission-notice-in 0.2s ease-out;
+}
+
+@keyframes we-permission-notice-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.we-permission-notice__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.we-permission-notice__title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.we-permission-notice__desc {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--el-text-color-secondary);
+}
+
+.we-permission-notice__actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+  align-items: center;
+}
+
+.we-permission-notice__button {
+  padding: 5px 12px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--el-text-color-primary);
+  cursor: pointer;
+  background: var(--el-fill-color-light);
+  border: 1px solid var(--el-border-color-light);
+  border-radius: 8px;
+
+  &:hover:not(:disabled) {
+    background: var(--el-fill-color);
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.6;
+  }
+}
+
+.we-permission-notice__button--primary {
+  color: #fff;
+  background: var(--el-color-primary);
+  border-color: var(--el-color-primary);
+
+  &:hover:not(:disabled) {
+    background: var(--el-color-primary-light-3);
+    border-color: var(--el-color-primary-light-3);
+  }
 }
 </style>
