@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:"
+    />
+    <title>Wallpaper Engine Renderer</title>
+    <style>
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: transparent;
+      }
+
+      #stage {
+        position: fixed;
+        inset: 0;
+      }
+
+      #fatal {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        font: 14px/1.5 system-ui, sans-serif;
+        color: #fff;
+        text-align: center;
+        background: #111;
+      }
+
+      #fatal[hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage"></div>
+    <div id="fatal" hidden></div>
+    <script src="/webwallgl.global.min.js"></script>
+    <script src="/we-sandbox.js"></script>
+  </body>
+</html>

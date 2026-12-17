@@ -1,0 +1,36 @@
+overrides:
+  '@milkdown/crepe>@codemirror/*': '-'
+  '@milkdown/components>@codemirror/*:peer': '-'
+  '@milkdown/crepe>codemirror': '-'
+  '@milkdown/crepe>dompurify': '-'
+  '@milkdown/crepe>katex': '-'
+  '@milkdown/crepe>lodash-es': '-'
+  '@milkdown/crepe>@types/lodash-es': '-'
+  '@milkdown/crepe>remark-math': '-'
+  unplugin-vue-markdown>markdown-exit: 'latest' # 统一版本
+  sass: 'npm:sass-embedded@latest' # 替换为高性能实现
+  markdown-it: 'npm:markdown-exit@latest' # 替换为高性能实现
+  # -----
+  'ini': '^7.0.0'
+  # 'config-chain>ini': '^7.0.0' # 修复 CVE-2020-7788
+  'package-json>registry-url': '^7.2.0' # 删除了 rc 依赖，rc 依赖旧版本 ini
+  # -----
+  'gray-matter>js-yaml': '^3.15.2' # 修复 CVE-2025-64718
+  'web-ext>addons-linter': '-' # 用不到 web-ext 的格式化功能
+  'vue': 'rc'
+  '@vue/compiler-core': 'rc'
+  '@vue/compiler-dom': 'rc'
+  '@vue/compiler-sfc': 'rc'
+  '@vue/compiler-ssr': 'rc'
+  '@vue/compiler-vapor': 'rc'
+  '@vue/reactivity': 'rc'
+  '@vue/runtime-core': 'rc'
+  '@vue/runtime-dom': 'rc'
+  '@vue/runtime-vapor': 'rc'
+  '@vue/server-renderer': 'rc'
+  '@vue/shared': 'rc'
+  'vue:peer': '*'
+  'multimatch@8.0.0>minimatch': '^11.0.10'
+  typescript: 'npm:typescript-native-bridge@latest'
+patchedDependencies:
+  element-plus@2.14.9: patches/element-plus@2.14.9.patch

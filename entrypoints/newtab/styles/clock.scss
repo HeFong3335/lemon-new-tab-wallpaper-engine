@@ -1,0 +1,176 @@
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes twinkle-gradient {
+  0% {
+    visibility: hidden;
+  }
+
+  50%,
+  100% {
+    visibility: visible;
+  }
+}
+
+.clock {
+  --clock-color: var(--el-fill-color-blank);
+  --clock-colorful-number: var(--el-color-primary-light-5);
+  --clock-gradient-start: var(--el-color-primary-light-9);
+  --clock-gradient-middle: var(--el-color-primary-light-7);
+  --clock-gradient-end: var(--el-color-primary-light-5);
+  --clock-time-shadow-main: 0 6px 13px color-mix(in oklch, var(--el-color-black), transparent 70%);
+  --clock-time-shadow-detail: 1px 1px 2px
+    color-mix(in oklch, var(--el-color-black), transparent 90%);
+  --clock-time-shadow: var(--clock-time-shadow-main), var(--clock-time-shadow-detail);
+  --clock-date-shadow:
+    0 3px 6px color-mix(in oklch, var(--el-color-black), transparent 70%),
+    1px 1px 2px color-mix(in oklch, var(--el-color-black), transparent 90%);
+  --clock-night-invert-color: var(--clock-color);
+
+  color: var(--clock-color);
+  text-align: center;
+  transition:
+    font-size 0.25s cubic-bezier(0.5, 0, 0.5, 2),
+    transform 0.25s cubic-bezier(0.5, 0, 0.5, 2),
+    text-shadow var(--el-transition-duration-fast) ease,
+    color var(--el-transition-duration-fast) ease;
+  animation: delayedFadeIn 0.25s;
+
+  &:hover {
+    transform: scale(1.1);
+  }
+
+  &__time-container {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    margin-bottom: 5px;
+    font-size: 50px;
+    font-feature-settings: 'tnum';
+    font-variant-numeric: tabular-nums;
+    transition:
+      font-size var(--el-transition-duration) cubic-bezier(0.5, 0, 0.5, 1.8),
+      font-weight var(--el-transition-duration) ease;
+
+    span {
+      line-height: 1em;
+    }
+
+    &.clock__new {
+      gap: 10px;
+      align-items: center;
+
+      .clock__new-container {
+        display: grid;
+        grid-template-areas:
+          '.'
+          'meridiem';
+        grid-template-rows: 1fr 1fr;
+        gap: 3px;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+      }
+    }
+
+    .clock__time {
+      & .colorful {
+        color: var(--clock-colorful-number);
+      }
+    }
+
+    .clock__meridiem {
+      margin-right: 5px;
+      line-height: 1em;
+      transition: font-size var(--el-transition-duration) cubic-bezier(0.5, 0, 0.5, 1.8);
+
+      &-small {
+        font-size: 36px;
+      }
+    }
+  }
+
+  &__colon.clock__colon--blinking {
+    animation: twinkle 2s ease infinite;
+    will-change: opacity;
+  }
+
+  &__date {
+    margin-bottom: 5px;
+    transition:
+      font-size var(--el-transition-duration) cubic-bezier(0.5, 0, 0.5, 1.8),
+      font-weight var(--el-transition-duration) ease;
+  }
+
+  &--shadow {
+    .clock__time-container {
+      text-shadow: var(--clock-time-shadow);
+    }
+
+    .clock__date {
+      text-shadow: var(--clock-date-shadow);
+    }
+  }
+
+  &--gradient .clock__time-container {
+    text-shadow: none;
+
+    // 父元素的文字裁剪不随内联子元素透明度变化；显隐不会改变 tnum 的字体排版。
+    .clock__colon--blinking {
+      animation: twinkle-gradient 2s steps(1, end) infinite;
+      will-change: auto;
+    }
+
+    .clock__time,
+    .clock__new-container .clock__second {
+      display: inline-block;
+      color: transparent;
+      background-image: linear-gradient(
+        110deg,
+        var(--clock-gradient-start),
+        var(--clock-gradient-middle) 45%,
+        var(--clock-gradient-end)
+      );
+      background-clip: text;
+    }
+
+    .colorful {
+      color: inherit;
+    }
+  }
+
+  &--gradient.clock--shadow .clock__time-container {
+    filter: drop-shadow(var(--clock-time-shadow-main)) drop-shadow(var(--clock-time-shadow-detail));
+  }
+}
+
+html:not(.dark) .clock.clock--invert.clock--light {
+  color: var(--el-text-color-primary);
+}
+
+html.dark .clock {
+  --clock-color: var(--el-text-color-primary);
+  --clock-colorful-number: var(--el-color-primary-light-3);
+  --clock-gradient-start: var(--el-color-primary-dark-2);
+  --clock-gradient-middle: var(--el-color-primary);
+  --clock-gradient-end: var(--el-color-primary-light-3);
+  --clock-time-shadow-main: 0 1px 8px color-mix(in oklch, var(--el-color-black), transparent 50%);
+  --clock-time-shadow-detail: 1px 1px 2px
+    color-mix(in oklch, var(--el-color-black), transparent 90%);
+  --clock-date-shadow:
+    0 1px 4px color-mix(in oklch, var(--el-color-black), transparent 50%),
+    1px 1px 2px color-mix(in oklch, var(--el-color-black), transparent 90%);
+  --clock-night-invert-color: var(--el-fill-color-extra-light);
+
+  &.clock--invert.clock--night {
+    color: var(--clock-night-invert-color);
+  }
+}

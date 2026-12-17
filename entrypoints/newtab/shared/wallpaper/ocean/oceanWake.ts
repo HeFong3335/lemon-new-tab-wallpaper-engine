@@ -1,0 +1,128 @@
+import { limitCanvasScale } from '../dynamic/viewport'
+import { linkSceneProgram } from '../dynamic/webgl'
+
+import type { OceanWakeSubject } from './oceanMotion'
+
+// Foam particles use recorded world-space stern positions. The trail remains
+// behind when a boat turns or the viewport changes.
+export function createOceanWake(gl: WebGL2RenderingContext) {
+  const maxTextureSize: number = gl.getParameter(gl.MAX_TEXTURE_SIZE)
+  const vertex = `#version 300 es
+in vec4 point;
+uniform vec2 size;
+uniform float scale;
+out float opacity;
+void main() { gl_Position = vec4(point.x / size.x * 2. - 1., 1. - point.y / size.y * 2., 0., 1.); opacity = point.z; gl_PointSize = max(1., point.w * scale); }`
+  const fragment = `#version 300 es
+precision mediump float;
+in float opacity;
+out vec4 color;
+void main() {
+  float distance = length(gl_PointCoord - vec2(.5)) * 2.;
+  float soft = 1. - smoothstep(.15, 1., distance);
+  color = vec4(1., 0., 0., opacity * soft);
+}`
+  const program = linkSceneProgram(gl, vertex, fragment)
+  const texture = gl.createTexture()
+  const framebuffer = gl.createFramebuffer()
+  const vao = gl.createVertexArray()
+  const buffer = gl.createBuffer()
+  if (!texture || !framebuffer || !vao || !buffer) throw new Error('Could not create wake renderer')
+  const sceneVao = gl.getParameter(gl.VERTEX_ARRAY_BINDING) as WebGLVertexArrayObject | null
+  gl.bindVertexArray(vao)
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer)
+  const vertices = new Float32Array(6 * 60 * 8 * 4)
+  gl.bufferData(gl.ARRAY_BUFFER, vertices.byteLength, gl.DYNAMIC_DRAW)
+  const location = gl.getAttribLocation(program, 'point')
+  const sizeLocation = gl.getUniformLocation(program, 'size')
+  const scaleLocation = gl.getUniformLocation(program, 'scale')
+  gl.enableVertexAttribArray(location)
+  gl.vertexAttribPointer(location, 4, gl.FLOAT, false, 0, 0)
+  gl.bindVertexArray(sceneVao)
+  gl.bindTexture(gl.TEXTURE_2D, texture)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, 1, 1, 0, gl.RED, gl.UNSIGNED_BYTE, null)
+  let previousWidth = 0,
+    previousHeight = 0
+
+  const draw = (subjects: OceanWakeSubject[], now: number, width: number, height: number) => {
+    let hasTrail = false
+    for (const subject of subjects) {
+      if (subject.kind < 2 && subject.trail.length > 0) {
+        hasTrail = true
+        break
+      }
+    }
+    if (!hasTrail) {
+      if (previousWidth || previousHeight) {
+        gl.bindTexture(gl.TEXTURE_2D, texture)
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, 1, 1, 0, gl.RED, gl.UNSIGNED_BYTE, null)
+        previousWidth = previousHeight = 0
+      }
+      return texture
+    }
+    const scale = limitCanvasScale(width, height, 1, maxTextureSize)
+    const textureWidth = Math.max(1, Math.ceil(width * scale)),
+      textureHeight = Math.max(1, Math.ceil(height * scale))
+    gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer)
+    if (textureWidth !== previousWidth || textureHeight !== previousHeight) {
+      gl.bindTexture(gl.TEXTURE_2D, texture)
+      gl.texImage2D(
+        gl.TEXTURE_2D,
+        0,
+        gl.R8,
+        textureWidth,
+        textureHeight,
+        0,
+        gl.RED,
+        gl.UNSIGNED_BYTE,
+        null,
+      )
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0)
+      if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE)
+        throw new Error('Could not create wake framebuffer')
+      previousWidth = textureWidth
+      previousHeight = textureHeight
+    }
+    gl.viewport(0, 0, textureWidth, textureHeight)
+    gl.clearColor(0, 0, 0, 0)
+    gl.clear(gl.COLOR_BUFFER_BIT)
+    let used = 0
+    for (const subject of subjects) {
+      if (subject.kind > 1) continue
+      for (const point of subject.trail) {
+        const age = Math.max(0, now - point.time)
+        const fade = Math.max(0, 1 - age / 8)
+        const spread = (subject.kind === 0 ? 3 : 5) + age * 2.4
+        const sideDrift = 3 + age * 0.5
+        const propellerDrift = 4 + age * 1.2
+        for (const { side, jitter, size } of point.specks) {
+          const offset = side ? side * spread + jitter * sideDrift : jitter * propellerDrift
+          vertices[used++] = point.x + point.normalX * offset
+          vertices[used++] = point.y + point.normalY * offset
+          vertices[used++] = (side ? 0.22 : 0.14) * fade
+          vertices[used++] = size
+        }
+      }
+    }
+    if (used) {
+      gl.useProgram(program)
+      gl.uniform2f(sizeLocation, width, height)
+      gl.uniform1f(scaleLocation, scale)
+      gl.bindVertexArray(vao)
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer)
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, vertices, 0, used)
+      gl.enable(gl.BLEND)
+      gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
+      gl.drawArrays(gl.POINTS, 0, used / 4)
+      gl.disable(gl.BLEND)
+    }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null)
+    gl.bindVertexArray(sceneVao)
+    return texture
+  }
+  return { draw }
+}

@@ -1,0 +1,208 @@
+import { sha256Hex, utf8Encoder } from '../json.ts'
+import { projectNote } from '../notes/model.ts'
+
+import { collectInlineImageRefs } from './apply.ts'
+import {
+  MAX_SYNC_INLINE_IMAGE_BYTES,
+  MAX_SYNC_INLINE_IMAGES_BYTES,
+  toSyncBlockedTopSites,
+  toSyncCustomSearchEngines,
+  toSyncQuickLinks,
+  type CaptureContext,
+} from './catalog.ts'
+import { pickSyncSettings } from './settingsWhitelist.ts'
+import { normalizeSnapshotOrder } from './snapshotOrder.ts'
+import type {
+  LocalResourceOmission,
+  SyncCustomSearchEngineV1,
+  SyncQuickLinkV1,
+  SyncSnapshotV1,
+} from './types.ts'
+
+function onlineWallpaperUrl(settings: unknown): string | undefined {
+  const url = (settings as { background?: { online?: { url?: unknown } } } | null | undefined)
+    ?.background?.online?.url
+  return typeof url === 'string' ? url : undefined
+}
+
+export function captureSyncSnapshot(context: CaptureContext): SyncSnapshotV1 {
+  const snapshot: SyncSnapshotV1 = { scope: { ...context.scope } }
+  if (context.scope.settings) snapshot.settings = pickSyncSettings(context.settings)
+  if (context.scope.quickLinks) {
+    snapshot.quickLinks = toSyncQuickLinks(context.quickLinks, context.scope.userIcons)
+  }
+  if (context.scope.notes && context.notes) {
+    snapshot.notes = { items: context.notes.notes.map(projectNote) }
+  }
+  if (context.scope.customSearchEngines) {
+    snapshot.customSearchEngines = toSyncCustomSearchEngines(
+      context.customSearchEngines,
+      context.scope.userIcons,
+    )
+  }
+  if (context.scope.uiPreferences)
+    snapshot.ui = { language: context.ui.language, colorMode: context.ui.colorMode }
+  if (context.scope.blockedTopSites && context.blockedTopSites) {
+    snapshot.optional = {
+      ...snapshot.optional,
+      blockedTopSites: toSyncBlockedTopSites(context.blockedTopSites),
+    }
+  }
+  if (context.scope.onlineWallpaperUrl) {
+    const url = onlineWallpaperUrl(context.settings)
+    if (url !== undefined) snapshot.optional = { ...snapshot.optional, onlineWallpaperUrl: url }
+  }
+  return normalizeSnapshotOrder(snapshot)
+}
+
+interface BaseImageCandidate {
+  baselineHash?: string
+  bytes: number
+  id: string
+  hash: string
+  value: string
+}
+
+type ImageCandidate = BaseImageCandidate &
+  (
+    | { kind: 'quick-link-icon'; owner: SyncQuickLinkV1 }
+    | { kind: 'search-engine-icon'; owner: SyncCustomSearchEngineV1 }
+  )
+
+function keepBaselineImage(
+  snapshot: SyncSnapshotV1,
+  baseline: SyncSnapshotV1 | undefined,
+  candidate: ImageCandidate,
+): void {
+  if (!candidate.baselineHash) return
+  const value = baseline?.inlineImages?.[candidate.baselineHash]
+  if (!value) return
+  snapshot.inlineImages ??= {}
+  snapshot.inlineImages[candidate.baselineHash] = value
+  if (candidate.kind === 'quick-link-icon') candidate.owner.faviconHash = candidate.baselineHash
+  else candidate.owner.iconHash = candidate.baselineHash
+}
+
+export async function deduplicateInlineImages(
+  snapshot: SyncSnapshotV1,
+  baseline?: SyncSnapshotV1,
+): Promise<LocalResourceOmission[]> {
+  const candidates: ImageCandidate[] = []
+  const baselineHashes = new Map([
+    ...(baseline?.quickLinks?.items ?? []).map(
+      (item) => ['quick-link-icon:' + item.id, item.faviconHash] as const,
+    ),
+    ...(baseline?.customSearchEngines?.items ?? []).map(
+      (item) => ['search-engine-icon:' + item.id, item.iconHash] as const,
+    ),
+  ])
+  const images = new Map<string, Promise<{ bytes: number; hash: string }>>()
+  const imageInfo = (value: string) => {
+    let info = images.get(value)
+    if (!info) {
+      const bytes = utf8Encoder.encode(value)
+      info = sha256Hex(bytes).then((hash) => ({ bytes: bytes.byteLength, hash }))
+      images.set(value, info)
+    }
+    return info
+  }
+  for (const item of snapshot.quickLinks?.items ?? []) {
+    if (!item.favicon) continue
+    candidates.push({
+      baselineHash: baselineHashes.get('quick-link-icon:' + item.id),
+      ...(await imageInfo(item.favicon)),
+      id: item.id,
+      kind: 'quick-link-icon',
+      owner: item,
+      value: item.favicon,
+    })
+    delete item.favicon
+  }
+  for (const item of snapshot.customSearchEngines?.items ?? []) {
+    if (!item.icon) continue
+    candidates.push({
+      baselineHash: baselineHashes.get('search-engine-icon:' + item.id),
+      ...(await imageInfo(item.icon)),
+      id: item.id,
+      kind: 'search-engine-icon',
+      owner: item,
+      value: item.icon,
+    })
+    delete item.icon
+  }
+
+  const omissions: LocalResourceOmission[] = []
+  const valid = candidates.filter((candidate) => {
+    if (candidate.bytes <= MAX_SYNC_INLINE_IMAGE_BYTES) return true
+    keepBaselineImage(snapshot, baseline, candidate)
+    omissions.push({ kind: candidate.kind, id: candidate.id, reason: 'item-too-large' })
+    return false
+  })
+  const unique = new Map<string, ImageCandidate>()
+  const owners = new Map<string, ImageCandidate[]>()
+  const sizes = new Map<string, number>()
+  for (const candidate of valid) {
+    unique.set(candidate.hash, candidate)
+    sizes.set(candidate.hash, candidate.bytes)
+    const references = owners.get(candidate.hash) ?? []
+    references.push(candidate)
+    owners.set(candidate.hash, references)
+    snapshot.inlineImages ??= {}
+    snapshot.inlineImages[candidate.hash] = candidate.value
+    if (candidate.kind === 'quick-link-icon') candidate.owner.faviconHash = candidate.hash
+    else candidate.owner.iconHash = candidate.hash
+  }
+  const counts = new Map<string, number>()
+  let total = 0
+  const retain = (hash: string) => {
+    const count = counts.get(hash) ?? 0
+    if (!count) {
+      if (!sizes.has(hash))
+        sizes.set(hash, utf8Encoder.encode(snapshot.inlineImages![hash]!).byteLength)
+      total += sizes.get(hash)!
+    }
+    counts.set(hash, count + 1)
+  }
+  for (const item of snapshot.quickLinks?.items ?? [])
+    if (item.faviconHash) retain(item.faviconHash)
+  for (const item of snapshot.customSearchEngines?.items ?? [])
+    if (item.iconHash) retain(item.iconHash)
+  // 按最终引用计量；回退旧图标也占预算，同一图像的多个引用只计算一次。
+  for (const candidate of [...unique.values()].sort((left, right) => {
+    const leftKnown = left.hash === left.baselineHash ? 1 : 0
+    const rightKnown = right.hash === right.baselineHash ? 1 : 0
+    return leftKnown - rightKnown || right.bytes - left.bytes || left.hash.localeCompare(right.hash)
+  })) {
+    if (total <= MAX_SYNC_INLINE_IMAGES_BYTES) break
+    for (const reference of owners.get(candidate.hash)!) {
+      const count = counts.get(candidate.hash)! - 1
+      counts.set(candidate.hash, count)
+      if (!count) total -= sizes.get(candidate.hash)!
+      if (reference.kind === 'quick-link-icon') delete reference.owner.faviconHash
+      else delete reference.owner.iconHash
+      keepBaselineImage(snapshot, baseline, reference)
+      if (reference.baselineHash && baseline?.inlineImages?.[reference.baselineHash])
+        retain(reference.baselineHash)
+      omissions.push({ kind: reference.kind, id: reference.id, reason: 'aggregate-too-large' })
+    }
+  }
+  if (snapshot.inlineImages)
+    snapshot.inlineImages = Object.fromEntries(
+      Object.entries(snapshot.inlineImages).filter(([hash]) => (counts.get(hash) ?? 0) > 0),
+    )
+  if (snapshot.inlineImages && Object.keys(snapshot.inlineImages).length === 0) {
+    delete snapshot.inlineImages
+  }
+  return omissions
+}
+
+export async function inlineImageHashesAreValid(snapshot: SyncSnapshotV1): Promise<boolean> {
+  const images = snapshot.inlineImages ?? {}
+  for (const [hash, value] of Object.entries(images)) {
+    if ((await sha256Hex(value)) !== hash) return false
+  }
+  for (const hash of collectInlineImageRefs(snapshot)) {
+    if (!Object.hasOwn(images, hash)) return false
+  }
+  return true
+}

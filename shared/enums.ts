@@ -1,0 +1,89 @@
+/** @deprecated 使用 BgType 替代 */
+export type OldBgType = 0 | 1 | 2 | 3
+
+export const BgType = {
+  None: 'none',
+  Local: 'local',
+  Bing: 'bing',
+  Online: 'online',
+  Meadow: 'meadow',
+  Beach: 'beach',
+  Ocean: 'ocean',
+  Map: 'map',
+  WallpaperEngine: 'wallpaper-engine',
+} as const
+export type BgType = (typeof BgType)[keyof typeof BgType]
+
+export const DYNAMIC_BG_TYPES = [BgType.Meadow, BgType.Beach, BgType.Ocean, BgType.Map] as const
+export type DynamicBgType = (typeof DYNAMIC_BG_TYPES)[number]
+
+export const MeadowCharacter = {
+  None: 'none',
+  Random: 'random',
+  Boy: 'boy',
+  Girl: 'girl',
+} as const
+export type MeadowCharacter = (typeof MeadowCharacter)[keyof typeof MeadowCharacter]
+
+export const MonetScheme = {
+  TonalSpot: 'tonal-spot',
+  Neutral: 'neutral',
+  Vibrant: 'vibrant',
+  Expressive: 'expressive',
+} as const
+export type MonetScheme = (typeof MonetScheme)[keyof typeof MonetScheme]
+
+export function isDynamicBgType(type: BgType): type is DynamicBgType {
+  return (DYNAMIC_BG_TYPES as readonly BgType[]).includes(type)
+}
+
+/** 动态壁纸与 Wallpaper Engine 壁纸都是实时渲染，模糊、视差等静态效果对它们不适用。 */
+export function isLiveBgType(type: BgType): boolean {
+  return isDynamicBgType(type) || type === BgType.WallpaperEngine
+}
+
+/**
+ * - Normal: 400
+ * - Medium: 500
+ * - Bold: 600
+ * - ExtraBold: 700
+ * - Heavy: 800
+ * - Black: 900
+ */
+export const ClockWeight = {
+  Normal: 'normal',
+  Medium: 'medium',
+  Bold: 'bold',
+  ExtraBold: 'extra-bold',
+  Heavy: 'heavy',
+  Black: 'black',
+} as const
+export type ClockWeight = (typeof ClockWeight)[keyof typeof ClockWeight]
+
+export const CLOCK_WEIGHT_VALUES: Record<ClockWeight, number> = {
+  [ClockWeight.Normal]: 400,
+  [ClockWeight.Medium]: 500,
+  [ClockWeight.Bold]: 600,
+  [ClockWeight.ExtraBold]: 700,
+  [ClockWeight.Heavy]: 800,
+  [ClockWeight.Black]: 900,
+}
+
+export const DrawerDirection = {
+  ltr: 'ltr',
+  rtl: 'rtl',
+  ttb: 'ttb',
+  btt: 'btt',
+} as const
+export type DrawerDirection = (typeof DrawerDirection)[keyof typeof DrawerDirection]
+
+export const SortMode = {
+  Original: 'original',
+  NameAsc: 'name-asc',
+  NameDesc: 'name-desc',
+  CreatedAsc: 'created-asc',
+  CreatedDesc: 'created-desc',
+  ModifiedAsc: 'modified-asc',
+  ModifiedDesc: 'modified-desc',
+} as const
+export type SortMode = (typeof SortMode)[keyof typeof SortMode]

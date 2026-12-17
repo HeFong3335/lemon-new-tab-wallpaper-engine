@@ -1,0 +1,1033 @@
+{
+  "a11y": {
+    "back": "Önceki ayarlar görünümüne dön"
+  },
+  "background": {
+    "apply": "Uygula",
+    "beach": {
+      "birds": "Martı sayısı",
+      "error": "Sahil arka planı başlatılamadı; düz renge geçildi",
+      "fishSchools": "Balık sürüsü sayısı",
+      "kayaks": "Kano sayısı",
+      "name": "Sahil",
+      "palms": "Palmiye ağaçları",
+      "restKayaksAtNight": "Kanolar geceleri dinlensin",
+      "shallow": "Sığ deniz genişliği",
+      "shoal": "Berrak sığlık",
+      "showMainIsland": "Hızlı Bağlantılar ana adası",
+      "sigma": "Ada boyutu",
+      "warp": "Kıyı girintileri",
+      "waterDensity": "Su dalgacığı yoğunluğu",
+      "waterTransparency": "Su dalgacığı saydamlığı"
+    },
+    "bingFrom": "Bing günlük görseli",
+    "blur": "Bulanıklık yoğunluğu",
+    "cache": {
+      "askEnable": {
+        "message": "Önbellek, tekrarlanan indirmeleri azaltır ve önbelleğe alınmış duvar kağıtlarını çevrimdışı kullanıma hazır tutar. Duvar kağıdı önbelleği etkinleştirilsin mi?",
+        "title": "Duvar kağıdı önbelleği etkinleştirilsin mi?"
+      },
+      "disabledTip": "Yalnızca arka plan türü \"Çevrimiçi URL\" olduğunda kullanılabilir (Bing duvar kağıdı varsayılan olarak her zaman önbelleğe alınır)",
+      "duration": "Önbellek geçerlilik süresi",
+      "label": "Çevrimiçi duvar kağıdı önbelleği",
+      "nextStartup": "Sonraki başlangıçta geçerli olur",
+      "noExpires": "Önbellek asla sona ermez"
+    },
+    "change": "Arka planı değiştir",
+    "changesApplyImmediately": "Değişiklikler hemen uygulanır",
+    "custom": "Özel",
+    "dailyRecommendation": "Günlük öneri",
+    "disableEntrance": "Giriş animasyonunu devre dışı bırak",
+    "drawerSubtitle": "Alanınızın havasını değiştirin",
+    "dynamic": "Canlı duvar kağıtları",
+    "dynamicAutoNightTheme": "Otomatik gece",
+    "dynamicDisabledNote": "Canlı duvar kağıdı kullanılırken bazı özellikler devre dışı bırakılır",
+    "dynamicNightByDarkMode": "Koyu mod",
+    "dynamicNightByTime": "Zaman",
+    "dynamicNightMode": "Gece teması",
+    "dynamicPerformanceHint": "Canlı duvar kağıdı kullanırken kaynak tüketimini azaltmak için Ayarlar > Performans ve Efektler bölümündeki bulanıklık efektlerini kapatın.",
+    "dynamicRandom": "Rastgele değiştir",
+    "dynamicUnsupportedTip": "Canlı duvar kağıtlarında desteklenmez.",
+    "fasterBgAnim": "Başlangıçta daha hızlı arka plan gösterimi",
+    "library": {
+      "add": "Ekle",
+      "clearPreviews": "Önizleme önbelleğini temizle",
+      "collapse": "Daralt",
+      "confirmRemove": "Seçilen {{count}} duvar kağıdı kaldırılsın mı?",
+      "dark": "Koyu mod",
+      "done": "Bitti",
+      "download": "İndir",
+      "dragAddHint": "Eklemek için resimleri ve videoları buraya sürükleyin. Koyu mod listesi boşsa açık mod listesi kullanılır.",
+      "empty": "Resim veya video ekleyin. Birden fazla dosya seçin ya da buraya sürükleyin.",
+      "expand": "Tümünü göster",
+      "group": "Duvar kağıdı grubu",
+      "image": "Resim",
+      "importFailed": "{{count}} dosya eklenemedi. Diğer dosyalar korundu.",
+      "inherit": "Koyu mod duvar kağıdı ayarlanmadığında açık mod duvar kağıtları otomatik olarak kullanılır.",
+      "light": "Açık mod",
+      "loading": "Bilgiler okunuyor",
+      "manage": "Yönet",
+      "order": "Değiştirme sırası",
+      "ordered": "Liste sırası",
+      "random": "Rastgele",
+      "remove": "Kaldır",
+      "reset": "Sıfırla",
+      "rotation": "Duvar kağıdı değişimi",
+      "solid": "Düz renk",
+      "sortHint": "Sıralamak için sürükleyin",
+      "unavailable": "Kullanılamıyor",
+      "video": "Video"
+    },
+    "localMedia": "Yerel medya",
+    "map": {
+      "error": "Harita arka planı başlatılamadı. Düz renge geçildi.",
+      "islands": "Ada sayısı",
+      "name": "Eski Harita",
+      "navigationLakeSize": "Hızlı Bağlantılar gölü boyutu",
+      "ships": "Gemi sayısı",
+      "showNavigationLake": "Hızlı Bağlantılar gölü",
+      "trains": "Tren sayısı"
+    },
+    "mask": {
+      "color": "Maske rengi",
+      "enable": "Maskeyi etkinleştir"
+    },
+    "meadow": {
+      "catCount": "Kedi sayısı",
+      "character": "Çayır karakteri",
+      "characterOptions": {
+        "boy": "Erkek çocuk",
+        "girl": "Kız çocuk",
+        "none": "Yok",
+        "random": "Rastgele"
+      },
+      "clickToMove": "Koşmak için arka plana tıkla",
+      "cloudCover": "Bulut yoğunluğu",
+      "cloudSize": "Rastgele bulut boyutu",
+      "error": "Çayır arka planı başlatılamadı. Düz renge geçildi.",
+      "flow": "Bulut hızı",
+      "fps": "Kare hızı sınırı",
+      "name": "Çayır",
+      "navigationCloudSize": "Hızlı Bağlantılar bulutu boyutu",
+      "showCat": "Kediyi göster",
+      "showNavigationCloud": "Hızlı Bağlantılar bulutu"
+    },
+    "ocean": {
+      "birds": "Deniz kuşu sayısı",
+      "error": "Okyanus duvar kağıdı başlatılamadı; düz renge geçildi.",
+      "glintDensity": "Parıltı kümelerinin yoğunluğu",
+      "glints": "Deniz parıltıları",
+      "name": "Okyanus",
+      "sailboats": "Yelkenli sayısı",
+      "showNavigationCloud": "Hızlı Bağlantılar bulutu",
+      "whales": "Balina sayısı",
+      "yachts": "Yat sayısı"
+    },
+    "onlineTips": {
+      "a": "Adresi göndermek için Uygula’ya tıklayın veya Enter’a basın.",
+      "b": "Duvar kağıdı önbellekleme stratejisi tarayıcıya bağlıdır ve duvar kağıtları çevrimdışı erişilebilir olmayabilir.",
+      "c": "Duvar kağıdı yüklenene kadar boş bir ekran olacaktır ve bu süre internet hızınıza bağlıdır."
+    },
+    "parallax": "Duvar kağıdı paralaks efekti",
+    "pauseWhenBlur": "Sayfa odağı kaybettiğinde arka planı duraklat",
+    "pauseWhenHidden": "Sayfa görünmediğinde arka planı duraklat",
+    "permission": {
+      "allowAll": "Tüm sitelere izin ver",
+      "allowCurrent": "Yalnızca bu API URL'sine izin ver",
+      "deny": "Reddet",
+      "request": {
+        "faviconCacheMessage": "Simge önbelleğini etkinleştirmek için uzantının \"Tüm sitelere erişim\" iznine ihtiyacı vardır.",
+        "message": "Çevrimiçi duvar kağıtlarına erişmek için uzantının uygun izinleri talep etmesi gerekir:",
+        "monetColorMessage": "Dinamik Tema Renklerini (Monet Renk Çıkarma) etkinleştirmek için uzantının \"Tüm sitelere erişim\" iznine ihtiyacı vardır.",
+        "subA": {
+          "content": "\"Bu API URL'sine erişim\" gerektirir.",
+          "label": "Normal mod: "
+        },
+        "subB": {
+          "content": "\"Tüm sitelere erişim\" gerektirir.",
+          "label": "Dinamik tema renkleri / Önbellek:"
+        },
+        "title": "İzin Talebi",
+        "wallpaperCacheMessage": "Çevrimiçi duvar kağıdı önbelleğini etkinleştirmek için uzantının \"Tüm sitelere erişim\" iznine ihtiyacı vardır."
+      }
+    },
+    "preferenceTitle": "Duvar kağıdı tercihleri",
+    "resetCurrentDynamicHint": "Yalnızca mevcut canlı duvar kağıdının ayarlarını geri yükle",
+    "resetDefaults": "Varsayılanları geri yükle",
+    "resolution": "Çözünürlük",
+    "showDownloadBtn": "İndirme düğmesini göster",
+    "showDownloadBtnNote": "Görüntülenen Bing, çevrimiçi veya yerel duvar kağıdını indirin",
+    "source": "Duvar kağıdı kaynağı",
+    "title": "Arka Plan",
+    "type": {
+      "local": "Yerel dosya",
+      "online": "Çevrimiçi URL"
+    },
+    "unsaved": "Duvar kağıdı ayarlarındaki değişiklikler kaydedilsin mi?",
+    "video": {
+      "blurTip": "Arka planı duraklatmak kaynak kullanımını azaltabilir"
+    },
+    "vignette": "Vinyet efektini etkinleştir",
+    "warning": {
+      "bingResolutionCacheFailed": "Seçilen çözünürlük önbelleğe alınamadı. Mevcut önbellek kullanılmaya devam edecek ve indirme daha sonra tekrar denenecektir.",
+      "cacheDisabled": "Çevrimiçi duvar kağıdı önbelleği, \"Tüm sitelere erişim\" izni verilmediği için devre dışı bırakıldı.",
+      "fileIsNotImage": "Seçilen dosya bir resim değil!",
+      "invalidUrl": "Geçerli bir HTTP(S) duvar kağıdı URL'si girin.",
+      "monetDisabled": "Dinamik Tema Renkleri (Monet Çıkarma), \"Tüm sitelere erişim\" izni verilmediği için devre dışı bırakıldı.",
+      "notGranted": "İzin verilmedi, bu ana bilgisayara erişilemiyor.",
+      "title": "Uyarı",
+      "unknownSource": "Bilinmeyen kaynaklardan alınan görselleri arka plan olarak kullanmak cihazınızı saldırılara maruz bırakabilir. Devam etmek istiyor musunuz?"
+    },
+    "waterCaustics": "Su ışık yansımaları"
+  },
+  "bookmark": {
+    "defaultSort": "Varsayılan sıralama",
+    "direction": {
+      "ltr": "Soldan sağa",
+      "rtl": "Sağdan sola",
+      "title": "Açılış yönü"
+    },
+    "rightClickDisabledNote": "Başlatıcı'yı açmak için sağ tıklama etkinleştirildi. Önce kapatın.",
+    "rightClickToOpen": "Açmak için arka plana sağ tıklayın",
+    "showBtn": "Sağ alt düğmesini göster",
+    "syncNote": "Tarayıcı yer imleri tarayıcı tarafından yönetilir ve WebDAV üzerinden eşitlenmez.",
+    "title": "Yer imleri çubuğu"
+  },
+  "clock": {
+    "blink": "Yanıp sönen iki nokta üst üste",
+    "blinkingTip": "Bunu kapatmak sürekli GPU kullanımını azaltabilir.",
+    "colorful": "Renkli saat rakamları",
+    "dateGap": "Saat ve tarih aralığı",
+    "dateSize": "Tarih boyutu",
+    "gradient": "Gradyan saat",
+    "hour12": "12 saatlik saat",
+    "invertColor": {
+      "dark": "Koyu modda koyu metin kullan",
+      "light": "Açık modda koyu metin kullan"
+    },
+    "meridiem": {
+      "followSize": "Büyük ÖÖ/ÖS Etiketi",
+      "show": "ÖÖ/ÖS göster"
+    },
+    "newStyle": "Yeni stil",
+    "newStyleDesc": "Etkinleştirildiğinde, \"ÖÖ/ÖS göster\" ve \"Saniyeleri göster\" seçeneklerini otomatik olarak açar ve etkinken kapatılamaz",
+    "newStyleDisabledTip": "“Yeni stil” etkinken değiştirilemez.",
+    "secondsTip": "Kaynak kullanımını artırabilir.",
+    "shadow": "Gölge göster",
+    "showDate": "Tarihi göster",
+    "showLunar": "Çin ay takvimini göster",
+    "showSeconds": "Saniyeleri göster",
+    "size": {
+      "title": "Saat boyutu"
+    },
+    "title": "Saat",
+    "transparency": "Saat saydamlığı",
+    "weight": {
+      "black": "En kalın",
+      "bold": "Kalın",
+      "dateTitle": "Tarih kalınlığı",
+      "extraBold": "Ekstra kalın",
+      "heavy": "Çok kalın",
+      "medium": "Orta",
+      "normal": "Normal",
+      "title": "Saat kalınlığı"
+    }
+  },
+  "common": {
+    "copyLink": "Bağlantı Adresini Kopyala",
+    "disableOptionFirstTip": "Önce “{{option}}” seçeneğini kapatın.",
+    "enableOptionFirstTip": "Önce “{{option}}” seçeneğini açın.",
+    "hour": "Saat",
+    "incognitoPermission": {
+      "message": "Gizli pencere açmak için Firefox Eklenti Yöneticisi'nde bu uzantının özel pencerelerde çalışmasına izin verin ve tekrar deneyin.",
+      "title": "Özel Gezinti İzni Gerekli"
+    },
+    "openInIncognitoWindow": "Gizli Pencerede Aç",
+    "openInNewTab": "Yeni Sekmede Aç",
+    "openInNewWindow": "Yeni Pencerede Aç",
+    "sections": {
+      "appearance": "Görünüm",
+      "behavior": "Etkileşim ve davranış",
+      "danger": "Verileri temizle",
+      "data": "Veri ve kurtarma",
+      "display": "Görüntü ve içerik",
+      "general": "Genel",
+      "layout": "Düzen ve boşluk",
+      "position": "Sayfa konumu",
+      "radius": "Köşe yarıçapı",
+      "source": "İçerik kaynağı",
+      "summary": {
+        "appearance": "Renk, gölge ve boyutlandırma",
+        "behavior": "Etkileşimler ve açılış davranışı",
+        "danger": "Geri alınamaz işlemler—dikkatli kullanın",
+        "data": "Yedekler ve önbellekler",
+        "display": "Görünür içerik ve sunum",
+        "general": "Sık kullanılan seçenekler",
+        "layout": "Boyutlandırma, sayılar ve boşluk",
+        "position": "Ana içerik ve eylem düğmeleri",
+        "radius": "Bileşen köşelerini tek bir yerden ayarlayın",
+        "source": "Sağlayıcılar ve özel içerik"
+      }
+    },
+    "touchDeviceDisabledNote": "Bu seçenek dokunmatik ekranlı cihazlarda devre dışıdır."
+  },
+  "dock": {
+    "actionBtnNote": "Dock etkinleştirildiğinde, düğme çubuğu yalnızca üste yerleştirilebilir (Düzen ayarlarında sol/sağ seçin)",
+    "borderRadius": "Köşe yarıçapı",
+    "displayGroup": "Açık gösterilen grup",
+    "emptyGroup": "Bu grupta henüz bağlantı yok",
+    "folderCount": "Gösterilen klasör sayısı",
+    "launchpad": {
+      "requiredTip": "Özel bağlantılar ve en çok ziyaret edilenler kapalıyken Başlatıcı açık kalır.",
+      "rightClickDisabledNote": "Yer imlerini açmak için sağ tıklama etkinleştirildi. Önce kapatın.",
+      "show": "Başlatıcı'yı Dock'ta Göster",
+      "title": "Başlatıcı"
+    },
+    "limitCount": "Maksimum sayıyı sınırla",
+    "maxCount": "Maksimum sayı",
+    "noExpandedGroup": "Yok",
+    "replaceQuickLinks": "Hızlı Bağlantılar yerine Dock kullan",
+    "replaceQuickLinksLayoutTip": "Sayfaya biraz daha alan kazandırmak için Düzen ayarlarında üstten uzaklığı da biraz artırabilirsiniz.",
+    "replaceQuickLinksTip": "Daha ferah bir düzen için Arama ayarlarında “{{option}}” seçeneğini açmayı deneyebilirsiniz.",
+    "showOtherGroups": "Diğer grupları klasör olarak göster",
+    "showOtherGroupsDisabledTip": "Genişletilmiş grup seçilmediğinde diğer gruplar her zaman klasör olarak gösterilir.",
+    "title": "Dock"
+  },
+  "layout": {
+    "actionBtn": {
+      "borderRadius": "Eylem düğmesi köşe yarıçapı",
+      "bottomLeft": "Sol Alt",
+      "bottomRight": "Sağ Alt",
+      "dockNote": "Dock açık — düğme çubuğu üste sabitlenmiştir",
+      "label": "Düğme çubuğu konumu",
+      "topLeft": "Sol Üst",
+      "topRight": "Sağ Üst"
+    },
+    "dockBorderRadius": "Dock köşe yarıçapı",
+    "globalBorderRadius": "Diğer bileşen köşe yarıçapı",
+    "mainPosition": {
+      "bottomDvh": "Alttan (%)",
+      "bottomDvhValue": "Alttan uzaklık (dvh)",
+      "bottomNote": "Alttan konumlandırıldığında arama önerileri yukarı doğru açılır. Hızlı Bağlantıları kapatıp Dock kullanmanızı öneririz.",
+      "bottomPx": "Alttan (px)",
+      "bottomPxValue": "Alttan uzaklık (px)",
+      "center": "Orta",
+      "dvh": "Üstten (%)",
+      "dvhValue": "Üstten uzaklık (dvh)",
+      "label": "Ana alan konumu",
+      "px": "Üstten (px)",
+      "pxValue": "Üstten uzaklık (px)",
+      "quickLinksScrollNote": "Hızlı Bağlantı kaydırması etkinleştirildiğinde orta konumlandırma kullanılamaz."
+    },
+    "minimalModeOnDoubleClick": "Boş arka plana çift tıklayarak minimalist modu aç/kapat",
+    "quickLinksIconBorderRadius": "Hızlı Bağlantı simge arka planı köşe yarıçapı",
+    "title": "Düzen"
+  },
+  "other": {
+    "changelog": {
+      "description": "Büyük güncellemelerde yine açılır",
+      "label": "Sürüm yükseltmelerinde değişiklik günlüğünü açma"
+    },
+    "disableSettingsScrollRestore": "Ayarlar penceresinin kaydırma konumunu kaydetme",
+    "faviconCache": {
+      "description": "Site simgelerini daha hızlı yükleme için yerel olarak önbelleğe alır; \"Tüm sitelere erişim\" izni gerektirir",
+      "label": "Simge Önbelleği",
+      "permissionDenied": "\"Tüm sitelere erişim\" izni verilmedi; simge önbelleği devre dışı kaldı"
+    },
+    "greeting": {
+      "description": "Tarayıcı her açıldığında bir kez gösterilir.",
+      "label": "Başlangıç selamlaması"
+    },
+    "importExport": {
+      "backup": "Uzantı ayarlarını yedekle",
+      "export": "Dışa Aktar",
+      "exporting": "Yedek oluşturuluyor...",
+      "import": "İçe Aktar",
+      "importFailed": "İçe aktarma başarısız: {{reason}}",
+      "importSuccess": "İçe aktarma başarılı",
+      "importing": "İçe aktarılan veriler güvenli şekilde uygulanıyor...",
+      "noFileSelected": "Dosya seçilmedi",
+      "omittedIcons": "Bu yedeklemede çok büyük olan {{count}} kullanıcı simgesi atlandı",
+      "syncMode": {
+        "confirmMismatch": "Girilen onay metni eşleşmiyor",
+        "deletePrompt": "WebDAV verilerini silmek için “{{text}}” yazın",
+        "deleteRemote": "Uzak eşitleme kasasını sil, bağlantıyı kes ve ardından yerel verileri değiştir",
+        "description": "WebDAV eşitlemesi açık. Bu içe aktarmanın diğer cihazları nasıl etkileyeceğini seçin.",
+        "disconnectTitle": "Yerel verileri değiştirmeden önce bağlantıyı kesin",
+        "keepRemote": "Uzak eşitleme kasasını koru, bağlantıyı kes ve ardından yerel verileri değiştir",
+        "merge": "Mevcut verilerle birleştir ve eşitle (çakışmada duraklat)",
+        "replace": "Eşitlenen tüm verileri içe aktarılan içerikle değiştir",
+        "title": "İçe aktarma ve eşitleme"
+      },
+      "unknownError": "Bilinmeyen hata",
+      "validating": "Yedek bütünlüğü doğrulanıyor...",
+      "warningDialog": {
+        "content": "İçe aktarma, mevcut verilerinizin üzerine yazacaktır. Bu özelliği kullanırken lütfen dikkatli olun!",
+        "no": "Hayır",
+        "title": "Dosyadan içe aktarmak istediğinizden emin misiniz?",
+        "yes": "Evet"
+      }
+    },
+    "language": "Dil",
+    "purge": {
+      "btn": "Temizle",
+      "confirm": {
+        "data": {
+          "deleteRemote": "Uzak verileri sil, bağlantıyı kes ve ardından sıfırla",
+          "deleteRemotePrompt": "Uzak eşitleme kasasını silmek için “{{text}}” yazın",
+          "deleteRemoteTitle": "Uzak eşitleme verileri silinsin mi?",
+          "includeSync": "Eski tarayıcı eşitleme verilerini de temizle",
+          "keepRemote": "Uzak verileri koru, bağlantıyı kes ve ardından sıfırla",
+          "message": "Bu işlem uzantı ayarlarını, göz ardı edilen en çok ziyaret edilen siteleri, sabitlenmiş veya favorilere eklenmiş siteleri, seçilen arka plan resimlerini veya videolarını vb. sıfırlayacaktır.",
+          "purging": "Uzantı verileri temizleniyor...",
+          "syncQuestion": "Eşitleme açık. Bu sıfırlama nasıl işlenmeli?",
+          "title": "Bu uzantının tüm verilerini temizlemek istediğinizden emin misiniz?"
+        },
+        "icon": {
+          "message": "Bu işlem, önbelleğe alınmış tüm site simgelerini silecektir.",
+          "purging": "Simge önbelleği temizleniyor...",
+          "title": "Simge önbelleğini temizlemek istediğinizden emin misiniz?"
+        },
+        "wallpaper": {
+          "message": "Bu işlem, seçilen arka plan resimlerini veya videolarını silecektir.",
+          "purging": "Duvar kağıdı önbelleği temizleniyor...",
+          "title": "Tüm duvar kağıdı önbelleğini temizlemek istediğinizden emin misiniz?"
+        }
+      },
+      "data": "Tüm verileri temizle",
+      "failed": {
+        "refresh": "Sayfayı yenile",
+        "title": "Veriler temizlenemiyor"
+      },
+      "icon": "Simge önbelleğini temizle",
+      "wallpaper": "Duvar kağıdı önbelleğini temizle"
+    },
+    "syncRetirement": {
+      "acknowledge": "Tamam",
+      "clearCloudData": "Bulut verilerini temizle",
+      "clearFailedMessage": "Eski bulut verileri şu anda silinemedi. Yüklenmeyecek veya uygulanmayacak ve gelecekteki bir yeniden başlatmanın ardından size tekrar hatırlatılacaktır.",
+      "clearFailedTitle": "Bulut verileri silinemiyor",
+      "clearSuccess": "Eski bulut verileri temizlendi",
+      "downloadCloudData": "Bulut verilerini indir",
+      "downloadFailed": "Bulut verileri okunamadı veya indirilemedi. Lütfen daha sonra tekrar deneyin.",
+      "downloadNote": "Mevcut bulut verilerini indirebilirsiniz, ancak bu dosya uzantıya geri aktarılamaz.",
+      "downloadStarted": "Bulut veri dosyası indirilmeye başladı",
+      "message": "Bulut Eşitleme bazen mevcut ayarları eski verilerle değiştirebiliyordu. Verilerinizi korumak için bu özellik kaldırıldı ve otomatik olarak kapatıldı. Bu cihazdaki ayarlar etkilenmedi.",
+      "noCloudData": "İndirilecek bulut verisi bulunamadı",
+      "residualMessage": "Eski bulut verileri bulundu. Mevcut cihazdaki ayarları etkilemeden silebilirsiniz.",
+      "residualTitle": "Eski bulut verileri bulundu",
+      "title": "Bulut Eşitleme artık desteklenmiyor"
+    },
+    "title": "Diğer"
+  },
+  "perf": {
+    "actionBtns": {
+      "blur": "Eylem düğmeleri bulanıklığı",
+      "title": "Eylem düğmeleri",
+      "transparent": "Eylem düğmeleri saydamlığı"
+    },
+    "bgSwitchAnim": "Duvar kağıdı geçiş animasyonu",
+    "blurIntensity": "Arka plan bulanıklığı",
+    "blurRequiresTransparencyTip": "Bulanıklığı açmak için arka plan saydamlığını %0'ın üzerine çıkarın.",
+    "bookmark": {
+      "blur": "Yer imleri yan çubuğu bulanıklığı",
+      "transparent": "Yer imleri yan çubuğu saydamlığı"
+    },
+    "dialog": {
+      "animation": "İletişim kutusu animasyonu",
+      "blur": "İletişim kutusu bulanıklığı",
+      "title": "İletişim kutusu",
+      "transparent": "İletişim kutusu saydamlığı"
+    },
+    "dock": {
+      "enterAnim": "Dock giriş animasyonu",
+      "scale": "Dock simgesi ölçeklendirme animasyonu"
+    },
+    "effectsTitle": "Efekt Ayarları",
+    "focus": {
+      "blur": "Arama odağında arka planı bulanıklaştır",
+      "scale": "Arama odağında arka planı ölçeklendir"
+    },
+    "quickLinks": {
+      "blur": "Hızlı Bağlantılar, Dock ve Başlatıcı bulanıklığı",
+      "transparent": "Hızlı Bağlantılar ve Dock saydamlığı"
+    },
+    "resetTransparencyAndBlur": "Saydamlık ve bulanıklığı sıfırla",
+    "searchBar": {
+      "blur": "Arama çubuğu bulanıklığı",
+      "transparent": "Arama çubuğu saydamlığı"
+    },
+    "title": "Performans ve Efektler",
+    "toggleAll": {
+      "animation": "Animasyon",
+      "blur": "Bulanıklık",
+      "disable": "Tümünü Devre Dışı Bırak",
+      "enable": "Tümünü Etkinleştir",
+      "transparent": "Saydamlık"
+    },
+    "transparency": "Arka plan saydamlığı",
+    "wallpaper": "Duvar kağıdı",
+    "yiyan": {
+      "blur": "Alıntı bulanıklığı",
+      "ripple": "Alıntı dalgalanma animasyonu",
+      "transparent": "Alıntı saydamlığı"
+    }
+  },
+  "quickLinks": {
+    "atLeastOneSourceTip": "Özel bağlantılar veya en çok ziyaret edilenlerden en az biri açık olmalıdır.",
+    "border": "Simge kenarlığını göster",
+    "fallbackToTitleInitial": "Simge kullanılamadığında başlığın ilk harfini göster",
+    "fallbackToTitleInitialChromeTip": "Chrome'da bunun çalışması için Simge Önbelleği seçeneğinin etkinleştirilmesi gerekir.",
+    "folders": "Klasörler",
+    "groupDisplay": "Grup görünümü",
+    "grouping": "Gruplar ve klasörler",
+    "groupingDisableConfirm": "Gruplar ve klasörler kapatılsın mı? Klasörler birleştirilir ve yinelenen adresler kaldırılır.",
+    "hideAddButton": "Bağlantı ekleme düğmesini gizle",
+    "iconBorderRadius": "Simge arka planı köşe yarıçapı",
+    "iconCacheTip": "Daha yüksek çözünürlüklü simgeleri almaya çalışmak için Ayarlar → Diğer → Simge Önbelleği seçeneğini etkinleştirmeyi düşünün.",
+    "iconRatio": "Simge oranı",
+    "iconSize": "Simge boyutu",
+    "marginTop": "Üstteki içerikle aralık",
+    "maxColumns": "Maksimum sütun",
+    "maxItemsTipForChrome": "İpucu: En fazla 10 en çok ziyaret edilen bağlantınız olabilir.",
+    "maxRows": "Maksimum satır",
+    "navigationMode": "Gezinme modu",
+    "pagingLoop": "Sayfalar arasında döngü",
+    "pagingMode": "Sayfalama modu",
+    "pagingModeTip": "Geniş ekranlı cihazlarda daha iyi bir gezinti deneyimi için sayfalama modu önerilir.",
+    "pinnedIcon": "Sabitlenmiş simgeyi göster",
+    "restoreDefault": "Gizli bağlantıları kurtar",
+    "restoreDefaultTitle": "Varsayılan Hızlı Bağlantıları geri yüklemek istediğinizden emin misiniz?",
+    "scrollMode": "Kaydırma modu",
+    "scrollModeTip": "Dikey ekranlı cihazlarda daha iyi bir gezinti deneyimi için kaydırma modu önerilir.",
+    "shadow": "Simge gölgesini göster",
+    "showCustomLinks": "Özel bağlantıları göster",
+    "showCustomLinksDisabledTip": "Bunu kapatmak için önce “Gruplar ve klasörler” seçeneğini kapatın.",
+    "showOnSearchFocus": "Arama odağında göster",
+    "showTitle": "Bağlantı başlığını göster",
+    "spacing": {
+      "iconTitleGap": "Simge–Başlık Aralığı",
+      "itemGapX": "Yatay bağlantı aralığı",
+      "itemGapY": "Dikey bağlantı aralığı"
+    },
+    "tabs": "Sekmeler",
+    "tip": "Hızlı Bağlantılar alanındaki değişiklikleri önizlemek için ayarlar penceresini sürükleyin.",
+    "title": "Hızlı Bağlantılar",
+    "titleExtraWidth": "Başlık genişletme genişliği",
+    "titleWhiteInLight": "Açık modda beyaz metin kullan",
+    "topSites": "En çok ziyaret edilenleri göster",
+    "topSitesFolder": "En çok ziyaret edilenleri grupla"
+  },
+  "search": {
+    "alwaysExpandSearchBar": "Arama çubuğunu her zaman genişlet",
+    "alwaysShowIcon": "Arama motoru simgesini her zaman göster",
+    "authorizeHistory": "Geçmiş erişimine izin ver",
+    "border": "Arama kutusu kenarlığını göster",
+    "borderRadius": "Arama kutusu köşe yarıçapı",
+    "browserHistoryLimit": "Tarayıcı geçmişi öneri sayısı",
+    "clickToChange": "Değiştirmek için tıklayın",
+    "defaultSearchEngine": "Arama motoru",
+    "expandWidth": "Genişletilmiş genişlik",
+    "historyPermissionDenied": "Geçmiş erişimine izin verilmedi. Diğer öneri sağlayıcıları kullanılabilir.",
+    "historyPermissionDescription": "Tarayıcı geçmişi önerileri izin gerektirir; başlık veya URL ile eşleşir.",
+    "historyPermissionPending": "Tarayıcı geçmişi seçili, ancak bu cihazda izin verilmemiş.",
+    "launchAnim": "Başlangıçta arama kutusu genişletme animasyonu",
+    "leftAlignInput": "Arama girişini sola hizala",
+    "noSuggestionProviders": "Hiçbiri",
+    "placeholder": "Arama yer tutucusu",
+    "providers": {
+      "browser-history": "Tarayıcı geçmişi",
+      "calculator": "Hesap makinesi",
+      "quick-links": "Hızlı bağlantılar",
+      "remote": "Arama motoru önerileri",
+      "search-history": "Uzantı arama geçmişi",
+      "top-sites": "En çok ziyaret edilen siteler",
+      "url": "URL algılama"
+    },
+    "recordSearchHistory": "Arama geçmişini kaydet",
+    "restoreHiddenEngines": "Gizli yerleşik arama motorlarını geri yükle",
+    "restoreHiddenEnginesTitle": "Tüm yerleşik arama motorlarını ve varsayılan sıralarını geri yüklemek istiyor musunuz?",
+    "searchSuggestionProvider": "Arama önerisi API",
+    "searchSuggestions": "Arama önerileri",
+    "shadow": "Arama kutusu gölgesini göster",
+    "suggestionProviders": "Öneri sağlayıcıları",
+    "tip": "Yeni bir sekme açarken arama girişini etkinleştirmek mi istiyorsunuz? Sayfanın sağ alt kısmındaki düğme menüsündeki \"Yardım / Geri Bildirim\" bölümüne bakın.",
+    "title": "Arama"
+  },
+  "sync": {
+    "availability": {
+      "blockedTopSitesScopeDisabled": "Gizlenen site kayıtları yalnızca bu cihazda tutulur. Bunları WebDAV eşitleme kapsamına ekleyebilirsiniz.",
+      "bookmarksBrowserManaged": "Yer imleri tarayıcı tarafından yönetilir ve WebDAV üzerinden eşitlenmez.",
+      "faviconCacheLocal": "Site simgesi önbelleği yeniden oluşturulabilir ve yüklenmez. Önbelleği etkinleştirme tercihi eşitlenir.",
+      "onlineWallpaperCacheLocal": "Önbellek dosyaları yalnızca bu cihazda tutulur; etkinleştirme tercihi eşitlenir.",
+      "onlineWallpaperUrlScopeDisabled": "Çevrimiçi/API duvar kağıdı adresi yalnızca bu cihazda tutulur. Gelişmiş eşitleme kapsamına ekleyebilirsiniz.",
+      "pendingPermission": "Ayar eşitlendi ancak bu cihaz izin vermedi. İlgili özellik izin bekliyor.",
+      "quickLinksScopeDisabled": "Hızlı Bağlantılar eşitlemesi kapalı olduğundan veriler yalnızca bu cihazda tutulur.",
+      "searchEnginesScopeDisabled": "Özel arama motoru eşitlemesi kapalı olduğundan veriler yalnızca bu cihazda tutulur.",
+      "searchHistoryLocal": "Arama geçmişi her zaman yalnızca bu cihazda tutulur ve yüklenmez.",
+      "settingsScopeDisabled": "Ayar eşitlemesi kapalı olduğundan uzantı ayarları yalnızca bu cihazda tutulur.",
+      "uiScopeDisabled": "Dil ve renk modu eşitlemesi kapalı olduğundan yalnızca bu cihazda tutulur.",
+      "userIconsScopeDisabled": "Kullanıcının seçtiği simgeler yalnızca bu cihazda tutulur. Gelişmiş eşitleme kapsamına ekleyebilirsiniz.",
+      "wallpaperFailed": "Duvar kağıdı yükleme veya bütünlük denetimini geçemedi. Diğer veriler eşitlenmeye devam eder.",
+      "wallpaperPartial": "Yalnızca 20 MiB sınırındaki kullanılabilir sabit görseller eşitlenir. Videolar, animasyonlar ve atlanan dosyalar bu cihazda kalır.",
+      "wallpaperScopeDisabled": "Yerel resim duvar kağıtları yalnızca bu cihazda tutulur. WebDAV eşitleme kapsamına ekleyebilirsiniz.",
+      "wallpaperTooLarge": "Resim 20 MB sınırını aştığından duvar kağıdı eşitlenmedi. Diğer veriler eşitlenmeye devam eder.",
+      "wallpaperVideo": "Video duvar kağıtları WebDAV üzerinden eşitlenmez."
+    }
+  },
+  "theme": {
+    "color": {
+      "acgn": {
+        "aveMujica": "Ave Mujica",
+        "bocchi": "Bocchi the Rock!",
+        "kessoku": "Kessoku Band",
+        "luo": "Luo Tianyi",
+        "miku": "Hatsune Miku",
+        "mygo": "MyGO!!!!!",
+        "togeari": "TOGENASHI TOGEARI"
+      },
+      "classic": {
+        "antBlue": "Ant Design Mavisi",
+        "bellflower": "Koyu Çan Çiçeği",
+        "crimson": "Kokiake Kırmızısı",
+        "ink": "Çin mürekkebi",
+        "lapisBlue": "Lapis Ruri",
+        "ochre": "Zhe Aşı Boyası",
+        "orangeRed": "Ouseki Kehribarı",
+        "teal": "Nando Teal",
+        "yamabuki": "Yamabuki Altını",
+        "yellowGreen": "Moegi Yeşili"
+      }
+    },
+    "colorful": {
+      "desc": "Tema rengini daha fazla öğeye uygula",
+      "label": "Küresel Renk Modu"
+    },
+    "idleHide": "Boştayken sayfa öğelerini soldur",
+    "keepClockVisibleOnIdle": "Boştayken saat ve tarihi görünür tut",
+    "mode": {
+      "alwaysOff": "Her zaman Kapalı",
+      "alwaysOn": "Her zaman Açık",
+      "dark": "Koyu Mod",
+      "light": "Açık Mod",
+      "system": "Sistemi Takip Et"
+    },
+    "monet": {
+      "askEnableCache": {
+        "message": "Dinamik tema renklerini kullanmak için çevrimiçi duvar kağıdı önbelleğinin etkinleştirilmesi gerekir. Önbelleği etkinleştirmek, bu alan adındaki görselleri depolar. Etkinleştirmek istiyor musunuz?",
+        "title": "Duvar kağıdı önbelleği etkinleştirilsin mi?"
+      },
+      "desc": "Material Design 3'ten ilham alır, duvar kağıdınızdan tema renkleri çıkarır. Video duvar kağıtları desteklenmez. En iyi görsel efekt için \"Küresel Renk Modu\" seçeneğiyle birlikte kullanın.",
+      "label": "Dinamik Tema Renkleri (Monet Çıkarma)",
+      "scheme": {
+        "expressive": "İfadeci (Expressive)",
+        "label": "Renk şeması",
+        "neutral": "Nötr (Neutral)",
+        "tonalSpot": "Tonal Spot",
+        "vibrant": "Canlı (Vibrant)"
+      }
+    },
+    "primaryColor": "Ana renk",
+    "title": "Tema"
+  },
+  "title": "Ayarlar",
+  "webdavSync": {
+    "conflicts": {
+      "batch": {
+        "prefer": "Toplu seçim"
+      },
+      "both": "İkisini de koru",
+      "bothNote": "Değiştirilen kopyaya yeni ve kalıcı bir kimlik verilir.",
+      "categories": {
+        "blocked-top-sites": "Gizlenen siteler",
+        "search-engines": "Arama motorları",
+        "settings": "Ayarlar",
+        "ui": "Arayüz tercihleri"
+      },
+      "deleted": "Silinmiş veya mevcut değil",
+      "empty": "Çözülmemiş çakışma bulunamadı",
+      "fields": {
+        "colorMode": "Renk modu",
+        "customSearchEngine": "Özel arama motoru",
+        "folderViewOrder": "Bağlantı ve klasör sırası",
+        "groupName": "Grup adı",
+        "groupOrder": "Grup sırası",
+        "linkGroup": "Bağlantı grubu",
+        "linkIcon": "Bağlantı simgesi",
+        "linkOrder": "Hızlı Bağlantılar sırası",
+        "linkTitle": "Bağlantı başlığı",
+        "linkUrl": "Bağlantı adresi",
+        "quickLink": "Hızlı Bağlantı",
+        "quickLinkGroup": "Hızlı Bağlantılar grubu",
+        "searchEngineIcon": "Arama motoru simgesi",
+        "searchEngineName": "Arama motoru adı",
+        "searchEngineOrder": "Arama motoru sırası",
+        "searchEngineUrl": "Arama motoru adresi",
+        "wallpaper": "Duvar kağıdı",
+        "wallpaperDark": "Koyu duvar kağıdı",
+        "wallpaperFixed": "Sabit duvar kağıdı",
+        "wallpaperLight": "Açık duvar kağıdı",
+        "wallpaperOrder": "Duvar kağıdı liste sırası"
+      },
+      "finish": "Birleştirme sürümü oluştur",
+      "local": "Yerel verileri koru",
+      "notice": "Bazı içerikler cihazlarınızda farklı biçimde değiştirildi. Korunacak içeriği seçin.",
+      "noticeTitle": "Eşitlenecek içeriği onaylayın",
+      "remote": "Bulut verilerini kullan",
+      "resolved": "Çakışmalar çözüldü ve yeni bir birleştirme sürümü oluşturuldu",
+      "sourceDevice": "{{device}} cihazı",
+      "sourceLocal": "Yerel",
+      "sourceRemote": "Bulut",
+      "sources": "Çakışan veri kaynakları",
+      "title": "Eşitleme çakışmalarını çöz",
+      "useDevice": "{{device}} cihazındaki verileri kullan",
+      "values": {
+        "changed": "Değiştirildi",
+        "customIcon": "Özel simge kullanılıyor",
+        "disabled": "Kapalı",
+        "enabled": "Açık",
+        "enabledScopeCount": "{{count}} eşitleme öğesi etkin",
+        "group": "Grup: {{name}}",
+        "groupSummary": "{{name}} · {{count}} bağlantı",
+        "itemCount": "{{count}} öğe",
+        "noBaseline": "Ortak başlangıçta bu öğe yok",
+        "noCustomIcon": "Özel simge kullanılmıyor",
+        "orderChanged": "Sıralama değiştirildi",
+        "quickLinksSummary": "{{items}} bağlantı · {{groups}} grup",
+        "rootGroup": "Gruplanmamış",
+        "searchEnginesSummary": "{{count}} arama motoru",
+        "settingCount": "{{count}} ayar",
+        "unknownGroup": "Diğer grup",
+        "untitled": "Adsız",
+        "wallpaperCount": "{{count}} duvar kağıdı seçildi"
+      }
+    },
+    "connectionActions": {
+      "open": "Bağlantıyı yönet",
+      "title": "Bağlantıyı kes veya sil"
+    },
+    "credentials": {
+      "save": "Doğrula ve kaydet",
+      "title": "Giriş bilgilerini güncelle",
+      "username": "Kullanıcı adı (mevcut adı korumak için boş bırakın)"
+    },
+    "deviceName": "Geçerli cihaz: {{name}}",
+    "devices": {
+      "firstSeen": "İlk eşitleme: {{time}}",
+      "stale": "180 günden uzun süredir çevrimdışı",
+      "title": "Eşitlenen cihazlar",
+      "unknownDescription": "WebDAV kimlik bilgileriniz açığa çıkmış olabilir. Sağlayıcınızda parolayı veya uygulama parolasını değiştirin, ardından güvendiğiniz cihazları yeniden bağlayın. Cihaz kaydını silmek erişimi iptal etmez.",
+      "unknownTitle": "Tanımadığınız bir cihaz mı var?"
+    },
+    "disconnect": {
+      "deleteAction": "Kalıcı olarak sil ve bağlantıyı kes",
+      "deleteDescription": "Eşitleme dizini temizlenir ve boş klasör varsayılan olarak korunur. Klasörü de silmek için aşağıdaki seçeneği işaretleyin",
+      "deleteDirectory": "Eşitleme dizini klasörünü de sil",
+      "deleteTitle": "Uzak eşitleme kasasını kalıcı olarak sil",
+      "deleted": "Uzak eşitleme verileri silindi ve bu cihazın bağlantısı kesildi",
+      "disconnected": "Uzak veriler korundu ve bu cihazın bağlantısı kesildi",
+      "impact": "{{devices}} cihazı ve {{versions}} sürümü etkiler",
+      "keepAction": "Uzak verileri koru ve bağlantıyı kes",
+      "keepDescription": "Bu cihazdaki bağlantı temizlenir. Diğer cihazlar ve uzak veriler etkilenmez.",
+      "keepTitle": "WebDAV eşitlemesini kapat",
+      "title": "WebDAV bağlantısını yönet",
+      "typePrompt": "Devam etmek için “{{text}}” yazın"
+    },
+    "empty": {
+      "title": "WebDAV eşitlemesi yapılandırılmadı"
+    },
+    "enabled": "Bu cihazda eşitlemeyi etkinleştir",
+    "encrypted": "İstemci tarafında şifreli",
+    "encryption": {
+      "description": "Bu parola WebDAV oturum açma parolanızdan ayrıdır. Unutulursa kasa yalnızca silinebilir ve kurtarılamaz.",
+      "disabled": "Şifreleme varsayılan olarak kapalıdır",
+      "enabled": "Bu eşitleme kasası şifrelidir",
+      "fixedMode": "Şifreleme modu kasa oluşturulurken seçilir ve daha sonra değiştirilemez.",
+      "keyNote": "Başarılı olduktan sonra yalnızca dışa aktarılamayan türetilmiş anahtar saklanır. Parola yüklenmez, dışa aktarılmaz veya günlüğe yazılmaz.",
+      "password": "Bağımsız eşitleme şifreleme parolası",
+      "title": "İstemci tarafı şifreleme",
+      "unlock": "Eşitleme kasasının kilidini aç"
+    },
+    "errors": {
+      "authentication": "Parola yanlış veya sağlayıcı erişimi reddetti",
+      "conflict": "Uzak verilerde çakışma var",
+      "corrupted": "Uzak veriler bozuk",
+      "data-too-large": "Veriler boyut sınırlarını aşıyor: not başına 1 MiB, tüm notlar için 8 MiB ve tam anlık görüntü için 10 MiB. Yerel veya uzak verileri azaltıp yeniden deneyin.",
+      "network": "Sunucuya geçici olarak ulaşılamıyor",
+      "permission-required": "Bu WebDAV sunucusuna erişim izni verilmelidir",
+      "redirect-cross-origin": "Sunucu başka bir kaynağa yönlendirdiği için eşitleme durduruldu",
+      "redirect-insecure": "Sunucu HTTPS bağlantısını HTTP bağlantısına düşürmeye çalıştığı için eşitleme durduruldu",
+      "redirect-required": "Yönlendirme güvenli değil veya doğrulanamadı. Yalnızca aynı kaynaklı yönlendirmelere ve aynı ana bilgisayarda HTTP’den HTTPS’ye yükseltmelere izin verilir; son WebDAV adresini de girebilirsiniz.",
+      "server": "WebDAV hizmeti hata döndürdü",
+      "storage-full": "WebDAV depolama alanı dolu",
+      "timeout": "Bağlantı zaman aşımına uğradı",
+      "unknown": "Eşitleme başarısız oldu. Durumu inceleyip yeniden deneyin."
+    },
+    "experimental": {
+      "description": "Bu özellik hâlâ test edilip geliştiriliyor. Etkinleştirmeden önce mevcut ayarlarınızı Diğer Ayarlar bölümünden dışa aktarmanız önerilir.",
+      "title": "Deneysel özellik"
+    },
+    "history": {
+      "back": "Geçmiş listesine dön",
+      "current": "Geçerli yerel veri",
+      "noDifferences": "Bu sürüm geçerli yerel verilerle aynı",
+      "preview": "Farkları incele",
+      "reasons": {
+        "import": "İçe aktarma",
+        "initial": "İlk sürüm",
+        "local-change": "Yerel değişiklik",
+        "merge": "Otomatik birleştirme",
+        "repair": "Hasar onarımı",
+        "restore": "Geçmişi geri yükleme"
+      },
+      "restore": "Yeni sürüm olarak geri yükle",
+      "restoreDescription": "İncelenen eski içerik yeni en son sürüm olarak gönderilir. Ön izlemeden sonra yerel veya uzak veriler değişirse işlem durur.",
+      "restoreTitle": "İncelenen sürüm geri yüklensin mi?",
+      "restored": "Geçmişten yeni bir en son sürüm oluşturuldu",
+      "target": "Geçmiş sürümü",
+      "title": "Sürüm geçmişi",
+      "truncated": "Yalnızca ilk 200 fark gösterilir. Geri yüklemeden önce sürümün tamamı yine doğrulanır.",
+      "wallpaperMissing": "Bu geçmiş duvar kağıdı artık saklanmıyor; geçerli duvar kağıdı korunacak"
+    },
+    "lastSuccess": "Son başarılı eşitleme: {{time}}",
+    "later": "Şimdi değil",
+    "legacy": {
+      "clearConfirm": "Bu işlem yalnızca kullanımdan kaldırılan tarayıcı eşitlemesinden kalan verileri temizler. Geçerli ayarlar ve yeni WebDAV eşitlemesi etkilenmez. Devam edilsin mi?",
+      "description": "Bunlar eski tarayıcı storage.sync verileridir ve WebDAV’a yüklenmez.",
+      "found": "Veri bulundu",
+      "title": "Eski tarayıcı bulut eşitleme verileri"
+    },
+    "management": {
+      "devices": "Cihazlar",
+      "history": "Geçmiş",
+      "storage": "Veri yönetimi",
+      "summary": "Geçmiş, cihazlar, veri yönetimi ve şifreleme",
+      "title": "Eşitleme yönetimi"
+    },
+    "messages": {
+      "syncComplete": "Eşitleme denetimi tamamlandı"
+    },
+    "never": "Henüz başarılı eşitleme yok",
+    "omissions": {
+      "aggregate-too-large": "Seçilen simgelerin toplam boyutu 8 MB sınırını aşıyor",
+      "item-too-large": "Seçilen bir simge 2 MB sınırını aşıyor",
+      "too-large": "Bir duvar kağıdı 20 MB sınırını aşıyor",
+      "unavailable": "Seçilen yerel resim kullanılamıyor",
+      "unsupported": "Animasyonlu resimler ve videolar eşitlenmez"
+    },
+    "plaintext": "İstemci şifrelemesi kapalı",
+    "refresh": "Durumu yenile",
+    "remoteDeleted": {
+      "action": "Bu cihazın bağlantısını temizle",
+      "description": "Bu cihazın bağlı olduğu uzak eşitleme kasası silindi. Eşitlemeyi yeniden kurmadan önce bu cihazın bağlantısını temizleyin; uzak dosyalar okunmaz veya silinmez.",
+      "title": "Uzak eşitleme kasası silindi"
+    },
+    "repair": {
+      "action": "Onarım sürümü oluştur",
+      "completed": "Hasarlı sürüm yalıtıldı ve onarım sürümü oluşturuldu",
+      "corrupted": "En son sürüm hasarlı; otomatik eşitleme durduruldu",
+      "corruptedDescription": "Önce ham dosyayı indirin, ardından geçerli yerel verileri veya önceki eksiksiz uzak sürümü seçin.",
+      "corruptionTitle": "Hasarlı verileri onar",
+      "deleteEvidenceDescription": "Önce onarım sürümü yüklenip doğrulanır. Yalnızca başarılı olduktan sonra indirilmiş hasarlı bulut sürümü silinir.",
+      "deleteEvidenceTitle": "Onarımdan sonra hasarlı bulut sürümü silinsin mi?",
+      "download": "Hasarlı ham dosyayı indir",
+      "downloaded": "Ham dosya indirildi",
+      "local": "Geçerli yerel verileri kullan",
+      "missingPayload": "Hasarlı sürümün içeriği eksik ve indirilemiyor. Yerel verileri veya önceki eksiksiz sürümü kullanarak yine de onarabilirsiniz.",
+      "previous": "Önceki eksiksiz bulut sürümünü kullan",
+      "removeWallpapersAction": "Duvar kağıdı eşitlemesini durdur ve bulut resimlerini temizle",
+      "removeWallpapersCompleted": "Duvar kağıdı eşitlemesi durduruldu ve kullanılmayan bulut resimleri temizlendi",
+      "removeWallpapersDescription": "Duvar kağıdı içermeyen yeni bir sürüm yayımlanır, ardından korunan sürümlerin artık başvurmadığı bulut resimleri silinir. Yerel duvar kağıtları korunur.",
+      "removeWallpapersTitle": "Duvar kağıdı eşitlemesi durdurulup bulut resimleri temizlensin mi?",
+      "retry": "Yeniden denetle",
+      "revision": "Hasarlı sürüm: {{id}}",
+      "same": "Yerel veriler önceki eksiksiz sürümle aynı; onarım sürümü oluşturmak için otomatik olarak bu sürüm kullanılacak.",
+      "size": "Ham dosya boyutu: {{size}} bayt",
+      "wallpaperDescription": "Boyut sınırını aşan veya desteklenmeyen resimler atlanır. Kapsamı değiştirin veya daha küçük bir resim seçin; uzantı özgün dosyayı değiştirmez.",
+      "wallpaperTitle": "Bazı resimler eşitlenmedi"
+    },
+    "resolve": "Sorunu çöz",
+    "scope": {
+      "blockedTopSites": "Gizlenen sık ziyaret edilen siteler",
+      "customSearchEngines": "Özel arama motorları",
+      "notes": "Notlar",
+      "onlineWallpaperUrl": "Çevrimiçi duvar kağıdı adresi",
+      "onlineWallpaperUrlNote": "Adres bir erişim belirteci içerebilir.",
+      "settings": "Temel ayarlar",
+      "summary": "Yalnızca bu cihazı etkiler. Kapalı kategorilerin uzak verileri korunur ve yeniden açıldığında karşılaştırma sürdürülür.",
+      "title": "Eşitleme kapsamı",
+      "uiPreferences": "Dil ve koyu mod",
+      "userIcons": "Özel bağlantı simgeleri",
+      "userIconsNote": "Özel Hızlı Bağlantılar ve özel arama motoru simgeleri gibi. Her simge en fazla 2 MB, tüm simgeler toplam en fazla 8 MB olabilir.",
+      "wallpapers": "Yerel resim duvar kağıtları",
+      "wallpapersNote": "Video duvar kağıtları hariçtir. Her resim en fazla 20 MB olabilir; sınırı aşan resimler atlanır."
+    },
+    "setup": {
+      "advanced": "Gelişmiş ayarlar",
+      "back": "Geri",
+      "compare": {
+        "conflicts": "{{count}} çakışmanın çözülmesi gerekiyor",
+        "existing": "Uzak veriler mevcut",
+        "existingTitle": "Bu cihaz ile uzak verileri karşılaştır",
+        "firstConnectionNote": "Bu cihazda ve uzakta veri var ancak henüz ortak bir eşitleme sürümü yok. Eşitlemeyi açtıktan sonra öğeleri tek tek çözün veya Ayarlar’da toplu tercih seçin; onay ortak başlangıcı oluşturur.",
+        "firstConnectionTitle": "İlk bağlantı: korunacak verileri seçin",
+        "initialTitle": "İlk yüklemeyi inceleyin",
+        "safe": "Yerel ve uzak veriler arasında çakışma yok. Eşitleme güvenle etkinleştirilebilir."
+      },
+      "confirm": {
+        "autoDevice": "Tam işletim sistemi sürümünü içermeyen anonim bir ad oluşturulacak",
+        "description": "Eşitleme kasası yalnızca bu onaydan sonra oluşturulur veya değiştirilir.",
+        "encrypted": "Etkin; unutulan parola kurtarılamaz",
+        "plaintext": "Kapalı (varsayılan)",
+        "title": "Son onay"
+      },
+      "connected": "WebDAV eşitlemesi etkinleştirildi",
+      "connection": {
+        "deviceName": "Cihaz adı (isteğe bağlı)",
+        "deviceNamePlaceholder": "Örneğin: Ofis bilgisayarı",
+        "directory": "Uzantıya özel dizin",
+        "password": "Parola veya uygulama parolası",
+        "proxyNote": "AList veya OpenList gibi bir ağ geçidi kullanıyorsanız WebDAV politikasını \"Yerel Proxy (Native Proxy)\" olarak ayarlayın (farklı kaynaklara 302 indirme yönlendirmeleri engellenir).",
+        "remember": "Bu tarayıcı profilinde sakla ve arka planda otomatik eşitlemeye izin ver",
+        "rememberNote": "Parola yüklenmez, dışa aktarılmaz veya günlüğe yazılmaz.",
+        "sessionNote": "Yalnızca bu oturumda kullanılır; tarayıcı kapandığında temizlenir ve arka planda otomatik eşitleme kullanılamaz.",
+        "title": "Ağ depolama alanınızı bağlayın",
+        "url": "Sunucu adresi",
+        "username": "Kullanıcı adı"
+      },
+      "encryption": {
+        "enable": "Eşitlenen içeriği bağımsız bir parolayla şifrele",
+        "password": "Bağımsız eşitleme şifreleme parolası (en az 8 karakter)"
+      },
+      "errors": {
+        "authentication": "Parola yanlış veya sağlayıcı bu hesaba erişimi reddetti. Kullanıcı adını, parolayı veya uygulama parolasını kontrol edin.",
+        "encryption": "Bu kasa şifreli. Gelişmiş ayarlarda doğru bağımsız eşitleme şifreleme parolasını girin.",
+        "foreign": "Bu dizinde Lemon New Tab’a ait olmayan veriler var. Boş veya doğru uzantıya özel dizini kullanın.",
+        "format": "Bu eşitleme biçimi uzantının daha yeni bir sürümüyle oluşturulmuş. Önce uzantıyı güncelleyin.",
+        "network": "Tarayıcı isteği gönderemedi. Sunucu adresini normal bir sekmede açarak adresi ve HTTPS sertifikasını doğrulayın; ardından ağı, proxy’yi ve yönlendirmeleri kontrol edin.",
+        "permission": "Bu WebDAV sunucusuna erişim izni verilmediği için bağlantı kaydedilmedi.",
+        "unsupported": "Sunucu WebDAV dosyalarını güvenilir biçimde oluşturamıyor, okuyamıyor, listeleyemiyor veya silemiyor."
+      },
+      "finish": "Eşitlemeyi etkinleştir",
+      "http": {
+        "accept": "Yerel ağ HTTP trafiğinin aynı ağdaki kişilerce ele geçirilebileceğini anlıyorum",
+        "localWarning": "Bu bir yerel ağ HTTP adresidir. Oturum açma bilgileri ve şifrelenmemiş içerik aynı ağdaki kişilerce görülebilir.",
+        "publicUnsupported": "Genel HTTP WebDAV adresleri desteklenmez. HTTPS veya yerel ağ adresi kullanın."
+      },
+      "next": "İleri",
+      "scan": {
+        "empty": "Dizin boş ve yeni bir eşitleme kasası oluşturulabilir",
+        "emptyNote": "LemonNewTab dizini ve ilk sürüm yalnızca son onaydan sonra oluşturulur.",
+        "existing": "Mevcut bir eşitleme kasası bulundu",
+        "existingNote": "Sahiplik işareti ve sürüm bütünlüğü doğrulandı. Sonraki adımda bu cihazdaki veriler karşılaştırılacak.",
+        "remote-conflict": "Uzak kasada birden fazla sürüm dalı var",
+        "remoteConflictNote": "Bu cihaz dalları öğe öğe çözebilir. Bağlandıktan sonra tüm çakışmalar çözülene kadar eşitleme duraklatılır.",
+        "title": "Uzak tarama sonucu"
+      },
+      "scope": {
+        "description": "Yalnızca bu cihazı etkiler. Kapalı kategorilerin uzak verileri korunur ve yeniden açıldığında karşılaştırma sürdürülür.",
+        "omittedResources": "Boyut sınırını aşan veya desteklenmeyen {{count}} seçili resim atlanacak",
+        "required": "En az bir eşitleme kategorisini etkinleştirin.",
+        "title": "Eşitleme kapsamını seçin"
+      },
+      "steps": {
+        "compare": "Karşılaştır",
+        "confirm": "Onayla",
+        "connection": "Bağlantı",
+        "scan": "Tara",
+        "scope": "Kapsam",
+        "test": "Test"
+      },
+      "test": {
+        "action": "Bağlantıyı test et",
+        "notTested": "Test bekleniyor",
+        "permissionNote": "Test’e tıkladıktan sonra tarayıcı bu WebDAV sunucusuna erişmek ve istekleri denetlemek için isteğe bağlı izinler ister. İlki sunucuya bağlanmak, ikincisi bu bağlantının güvenli olup olmadığını belirlemek için kullanılır.",
+        "retry": "Yeniden test et",
+        "scanned": "Sunucuya başarıyla bağlanıldı",
+        "success": "Bağlantı başarılı",
+        "title": "Bağlantıyı test et ve izin iste"
+      },
+      "title": "WebDAV eşitlemesini ayarla",
+      "wallpaper": {
+        "oversized": "{{count}} duvar kağıdı 20 MB sınırını aşıyor ve atlanacak",
+        "summary": "Video duvar kağıtları hariç, toplam {{size}} boyutunda {{count}} resim. Her resim en fazla 20 MB olabilir; sınırı aşanlar atlanır."
+      }
+    },
+    "status": {
+      "authentication": "Yeniden oturum açılması gerekiyor",
+      "conflict": "Çakışmaların çözülmesi gerekiyor",
+      "corrupted": "En son uzak sürüm hasarlı",
+      "dataTooLarge": "Veriler boyut sınırlarını aşıyor. Azaltıp yeniden deneyin",
+      "encryptionPassword": "Eşitleme şifreleme parolası gerekiyor",
+      "formatTooNew": "Eşitleme biçimi daha yeni; uzantıyı güncelleyin",
+      "noSelection": "Eşitleme kategorisi seçilmedi",
+      "paused": "Eşitleme duraklatıldı",
+      "pending": "Yüklenmeyi bekleyen değişiklikler var",
+      "permission": "Sunucu erişim izni gerekiyor",
+      "ready": "Bağlandı; ilk denetim bekleniyor",
+      "remoteDeleted": "Uzak eşitleme verileri silindi",
+      "storageFull": "WebDAV depolama alanı dolu",
+      "synced": "Eşitlendi",
+      "unconfigured": "Yapılandırılmadı",
+      "wallpaperSkipped": "Temel veriler eşitlendi; duvar kağıdı eşitlenmedi"
+    },
+    "storage": {
+      "cleanMessage": "Uzak sunucuda temizlenebilir artık dosya bulunamadı.",
+      "cleanupAll": "Tümünü temizle ({{size}})",
+      "cleanupAllConfirm": "{{count}} artık dosya kalıcı olarak silinecek ve yaklaşık {{size}} alan açılacak. Geçerli ve geçmiş sürümler etkilenmez. Temizlemeden önce başka bir cihazın yükleme yapmadığından emin olun.",
+      "cleanupConfirmTitle": "Artık kaynaklar temizlensin mi?",
+      "cleanupNothing": "Temizlenecek artık dosya yok",
+      "cleanupOneConfirm": "Bu artık dosya kalıcı olarak silinecek ve yaklaşık {{size}} alan açılacak. Geçerli ve geçmiş sürümler etkilenmez. Temizlemeden önce başka bir cihazın yükleme yapmadığından emin olun.",
+      "cleanupSuccess": "{{count}} artık dosya temizlendi, {{size}} alan açıldı",
+      "current": "Geçerli veriler",
+      "currentBreakdown": "Veri {{data}} · Duvar kağıtları {{wallpapers}}",
+      "deleteItem": "Bu artık dosyayı sil",
+      "fileCount": "Toplam {{count}} dosya",
+      "history": "Geçmiş sürümler",
+      "historyBreakdown": "Veri {{data}} · Yalnızca geçmiş duvar kağıtları {{wallpapers}}",
+      "kinds": {
+        "asset": "Duvar kağıdı",
+        "device": "Süresi dolmuş cihaz kaydı",
+        "generation": "Eski nesil klasörü",
+        "probe": "Geçici test klasörü",
+        "revision": "Tamamlanmamış sürüm"
+      },
+      "loadFailed": "Uzak depolama kullanımı okunamadı",
+      "noOrphansShort": "Temizlenecek öğe yok",
+      "note": "Artık dosyalar genellikle kesintiye uğrayan yüklemelerden, eski nesil klasörlerinden veya geçmiş temizliğinden kalır. Bazıları 24 saat sonra otomatik temizlenir; geçerli ve geçmiş sürümleri etkilemeden buradan hemen silebilirsiniz.",
+      "orphanCount": "{{count}} temizlenebilir dosya",
+      "orphanSectionTitle": "Temizlenebilir artık kaynaklar",
+      "orphans": "Artık kaynaklar",
+      "recentTag": "Son 24 saat",
+      "title": "Veri yönetimi",
+      "total": "Toplam uzak kullanım",
+      "versionFileSummary": "{{versions}} sürüm · {{files}} dosya"
+    },
+    "syncNow": "Şimdi eşitle",
+    "title": "WebDAV Eşitlemesi"
+  },
+  "yiyan": {
+    "alwaysShow": "Her zaman göster",
+    "borderRadius": "Alıntı arka planı köşe yarıçapı",
+    "customLinesLabel": "Özel içerik",
+    "customLinesNote": "Her satır bir alıntıyı temsil eder. Bir satır içinde satır sonu belirtmek için \"\\n\" kullanın.",
+    "customLinesPlaceholder": "Satır başına bir alıntı; satır içinde satır sonları için \\n kullanın",
+    "description": "Arama çubuğunun altında rastgele bir Çin alıntısı görüntüler. Bir deneyin — isterseniz daha sonra kapatabilirsiniz!",
+    "normalyShowTip": "Devre dışı bırakıldığında, yalnızca arama kutusu odaklandığında göster.",
+    "provider": "Sağlayıcı",
+    "providers": {
+      "custom": {
+        "name": "Özel"
+      },
+      "hitokoto": {
+        "name": "Hitokoto.cn",
+        "note": "Hitokoto.cn'nin çok katı bir QPS (saniyedeki sorgu sayısı) sınırı olduğunu lütfen unutmayın. Bu uzantı önbellek kullanır, ancak kısa sürede farklı sitelerden gelen birden fazla istek, IP adresinizin geçici olarak yasaklanmasına neden olabilir."
+      },
+      "jinrishici": {
+        "name": "Çin Şiiri"
+      }
+    },
+    "shadow": "Metin gölgesini göster",
+    "title": "Alıntı"
+  }
+}
